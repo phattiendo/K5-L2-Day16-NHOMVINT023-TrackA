@@ -1,0 +1,22 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "NHOMVINT023",
+  "track": "A",
+  "status": "completed",
+  "protocol": {
+    "pool": "COCO-2017-val-nonND-169 (reused from Day10 coco250, excluded 81 ND images)",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Random sampling (seed=16)",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "Hybrid Cross-Model + SAHI-2x2 + LowConf + ResNet18-Emb + DiversityGuard",
+      "seed": null
+    },
+    "split_rule": "Tách tập dev (31 ảnh non-ND từ coco250_calib) khỏi kho pool (169 ảnh non-ND từ coco250). Kiểm tra 0 trùng SHA-256 và 0 gần trùng dHash.",
+    "verification_rule": "Chốt top K=20 cho baseline và proposed trước khi đọc instances_val2017.json. Khớp 1-1 SSDlite320 (conf>=0.30, IoU>=0.50) với nhãn person non-crowd.",
+    "k": 20,
+    "target_failure": "Ảnh có ít nhất một nhãn person (iscrowd=0) chiều cao < 64 px (<32 px ở đầu vào 320x320) mà SSDlite320_MobileNetV3_Large (conf>=0.30, IoU>=0.50) bỏ sót."
+  }
+}

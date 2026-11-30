@@ -1,0 +1,6 @@
+slice_id,height_range,gt_persons,matched,missed_fn,recall_pct
+lt_32,< 32 px,10,0,10,0.0
+32_64,32–64 px,16,0,16,0.0
+64_128,64–128 px,24,2,22,8.33
+ge_128,>= 128 px,36,27,9,75.0
+target_lt_64,< 64 px (Target),26,0,26,0.0

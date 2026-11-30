@@ -1,0 +1,271 @@
+{
+  "manifest_counts": {
+    "total": 300,
+    "dev": 31,
+    "pool": 169,
+    "excluded": 100
+  },
+  "max_cross_split_cosine": 0.868,
+  "dev_seed_count": 9,
+  "dev_seed_ids": [
+    "coco-000000057597",
+    "coco-000000057672",
+    "coco-000000058393",
+    "coco-000000059044",
+    "coco-000000059598",
+    "coco-000000060932",
+    "coco-000000061268",
+    "coco-000000061584",
+    "coco-000000062353"
+  ],
+  "dev_slice_metrics": [
+    {
+      "slice_id": "lt_32",
+      "height_range": "< 32 px",
+      "gt_persons": 10,
+      "matched": 0,
+      "missed_fn": 10,
+      "recall_pct": 0.0
+    },
+    {
+      "slice_id": "32_64",
+      "height_range": "32–64 px",
+      "gt_persons": 16,
+      "matched": 0,
+      "missed_fn": 16,
+      "recall_pct": 0.0
+    },
+    {
+      "slice_id": "64_128",
+      "height_range": "64–128 px",
+      "gt_persons": 24,
+      "matched": 2,
+      "missed_fn": 22,
+      "recall_pct": 8.33
+    },
+    {
+      "slice_id": "ge_128",
+      "height_range": ">= 128 px",
+      "gt_persons": 36,
+      "matched": 27,
+      "missed_fn": 9,
+      "recall_pct": 75.0
+    },
+    {
+      "slice_id": "target_lt_64",
+      "height_range": "< 64 px (Target)",
+      "gt_persons": 26,
+      "matched": 0,
+      "missed_fn": 26,
+      "recall_pct": 0.0
+    }
+  ],
+  "pool_prevalence_lt64": {
+    "count": 35,
+    "total": 169,
+    "pct": 20.71
+  },
+  "pool_prevalence_lt32": {
+    "count": 26,
+    "total": 169,
+    "pct": 15.38
+  },
+  "primary_k20": {
+    "baseline_hits": 5,
+    "baseline_pct": 25.0,
+    "proposed_hits": 18,
+    "proposed_pct": 90.0,
+    "delta_pp": 65.0,
+    "lift": 3.6,
+    "overlap_samples": [
+      "coco-000000008844",
+      "coco-000000017627",
+      "coco-000000018491"
+    ]
+  },
+  "sensitivity_lt32_k20": {
+    "baseline_hits": 1,
+    "baseline_pct": 5.0,
+    "proposed_hits": 16,
+    "proposed_pct": 80.0,
+    "delta_pp": 75.0
+  },
+  "multi_seed_baseline_100": {
+    "mean_hits": 4.16,
+    "std_hits": 1.79,
+    "mean_pct": 20.8,
+    "min_hits": 0,
+    "max_hits": 9,
+    "mc_p_value": 0.0,
+    "hypergeom_p_value": 8.896e-13
+  },
+  "diversity_skips_proposed": [],
+  "ablation_rows": [
+    {
+      "method_id": "baseline_seed16",
+      "method_name": "Random Baseline (seed=16)",
+      "hit_at_10": 2,
+      "prec_at_10_pct": 20.0,
+      "hit_at_15": 4,
+      "prec_at_15_pct": 26.7,
+      "hit_at_20": 5,
+      "prec_at_20_pct": 25.0,
+      "hit_at_30": "",
+      "prec_at_30_pct": "",
+      "pool_ap": 0.2071,
+      "pool_auroc": 0.5,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "M1_resnet18_emb_sim",
+      "method_name": "ResNet18 Seed Embedding Sim",
+      "hit_at_10": 3,
+      "prec_at_10_pct": 30.0,
+      "hit_at_15": 3,
+      "prec_at_15_pct": 20.0,
+      "hit_at_20": 6,
+      "prec_at_20_pct": 30.0,
+      "hit_at_30": 10,
+      "prec_at_30_pct": 33.3,
+      "pool_ap": 0.3359,
+      "pool_auroc": 0.7166,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "M2_low_conf_small",
+      "method_name": "Low-Conf Small Person (SSDlite)",
+      "hit_at_10": 8,
+      "prec_at_10_pct": 80.0,
+      "hit_at_15": 12,
+      "prec_at_15_pct": 80.0,
+      "hit_at_20": 15,
+      "prec_at_20_pct": 75.0,
+      "hit_at_30": 17,
+      "prec_at_30_pct": 56.7,
+      "pool_ap": 0.6453,
+      "pool_auroc": 0.882,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "M3_sahi_tiled",
+      "method_name": "SAHI 2x2 Tiled SSDlite",
+      "hit_at_10": 7,
+      "prec_at_10_pct": 70.0,
+      "hit_at_15": 10,
+      "prec_at_15_pct": 66.7,
+      "hit_at_20": 14,
+      "prec_at_20_pct": 70.0,
+      "hit_at_30": 18,
+      "prec_at_30_pct": 60.0,
+      "pool_ap": 0.5055,
+      "pool_auroc": 0.7012,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "M4_fpn_disagreement",
+      "method_name": "FasterRCNN-FPN Disagreement",
+      "hit_at_10": 10,
+      "prec_at_10_pct": 100.0,
+      "hit_at_15": 15,
+      "prec_at_15_pct": 100.0,
+      "hit_at_20": 20,
+      "prec_at_20_pct": 100.0,
+      "hit_at_30": 24,
+      "prec_at_30_pct": 80.0,
+      "pool_ap": 0.9224,
+      "pool_auroc": 0.9763,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "Ablation_no_FPN",
+      "method_name": "Ablation: Hybrid - FPN",
+      "hit_at_10": 8,
+      "prec_at_10_pct": 80.0,
+      "hit_at_15": 12,
+      "prec_at_15_pct": 80.0,
+      "hit_at_20": 15,
+      "prec_at_20_pct": 75.0,
+      "hit_at_30": 19,
+      "prec_at_30_pct": 63.3,
+      "pool_ap": 0.6516,
+      "pool_auroc": 0.88,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "Ablation_no_SAHI",
+      "method_name": "Ablation: Hybrid - SAHI",
+      "hit_at_10": 10,
+      "prec_at_10_pct": 100.0,
+      "hit_at_15": 15,
+      "prec_at_15_pct": 100.0,
+      "hit_at_20": 17,
+      "prec_at_20_pct": 85.0,
+      "hit_at_30": 26,
+      "prec_at_30_pct": 86.7,
+      "pool_ap": 0.9042,
+      "pool_auroc": 0.9744,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "Ablation_no_Unc",
+      "method_name": "Ablation: Hybrid - LowConf",
+      "hit_at_10": 9,
+      "prec_at_10_pct": 90.0,
+      "hit_at_15": 14,
+      "prec_at_15_pct": 93.3,
+      "hit_at_20": 17,
+      "prec_at_20_pct": 85.0,
+      "hit_at_30": 24,
+      "prec_at_30_pct": 80.0,
+      "pool_ap": 0.8364,
+      "pool_auroc": 0.968,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "Ablation_no_Emb",
+      "method_name": "Ablation: Hybrid - EmbSim",
+      "hit_at_10": 9,
+      "prec_at_10_pct": 90.0,
+      "hit_at_15": 14,
+      "prec_at_15_pct": 93.3,
+      "hit_at_20": 18,
+      "prec_at_20_pct": 90.0,
+      "hit_at_30": 25,
+      "prec_at_30_pct": 83.3,
+      "pool_ap": 0.8646,
+      "pool_auroc": 0.9684,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "Ablation_no_Div",
+      "method_name": "Ablation: Hybrid - DivGuard",
+      "hit_at_10": 9,
+      "prec_at_10_pct": 90.0,
+      "hit_at_15": 14,
+      "prec_at_15_pct": 93.3,
+      "hit_at_20": 18,
+      "prec_at_20_pct": 90.0,
+      "hit_at_30": 25,
+      "prec_at_30_pct": 83.3,
+      "pool_ap": 0.8635,
+      "pool_auroc": 0.9684,
+      "diversity_skipped": 0
+    },
+    {
+      "method_id": "proposed",
+      "method_name": "Proposed: Hybrid + DivGuard",
+      "hit_at_10": 9,
+      "prec_at_10_pct": 90.0,
+      "hit_at_15": 14,
+      "prec_at_15_pct": 93.3,
+      "hit_at_20": 18,
+      "prec_at_20_pct": 90.0,
+      "hit_at_30": 25,
+      "prec_at_30_pct": 83.3,
+      "pool_ap": 0.8635,
+      "pool_auroc": 0.9684,
+      "diversity_skipped": 0
+    }
+  ],
+  "overlays": []
+}

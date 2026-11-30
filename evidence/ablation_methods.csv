@@ -1,0 +1,12 @@
+method_id,method_name,hit_at_10,prec_at_10_pct,hit_at_15,prec_at_15_pct,hit_at_20,prec_at_20_pct,hit_at_30,prec_at_30_pct,pool_ap,pool_auroc,diversity_skipped
+baseline_seed16,Random Baseline (seed=16),2,20.0,4,26.7,5,25.0,,,0.2071,0.5,0
+M1_resnet18_emb_sim,ResNet18 Seed Embedding Sim,3,30.0,3,20.0,6,30.0,10,33.3,0.3359,0.7166,0
+M2_low_conf_small,Low-Conf Small Person (SSDlite),8,80.0,12,80.0,15,75.0,17,56.7,0.6453,0.882,0
+M3_sahi_tiled,SAHI 2x2 Tiled SSDlite,7,70.0,10,66.7,14,70.0,18,60.0,0.5055,0.7012,0
+M4_fpn_disagreement,FasterRCNN-FPN Disagreement,10,100.0,15,100.0,20,100.0,24,80.0,0.9224,0.9763,0
+Ablation_no_FPN,Ablation: Hybrid - FPN,8,80.0,12,80.0,15,75.0,19,63.3,0.6516,0.88,0
+Ablation_no_SAHI,Ablation: Hybrid - SAHI,10,100.0,15,100.0,17,85.0,26,86.7,0.9042,0.9744,0
+Ablation_no_Unc,Ablation: Hybrid - LowConf,9,90.0,14,93.3,17,85.0,24,80.0,0.8364,0.968,0
+Ablation_no_Emb,Ablation: Hybrid - EmbSim,9,90.0,14,93.3,18,90.0,25,83.3,0.8646,0.9684,0
+Ablation_no_Div,Ablation: Hybrid - DivGuard,9,90.0,14,93.3,18,90.0,25,83.3,0.8635,0.9684,0
+proposed,Proposed: Hybrid + DivGuard,9,90.0,14,93.3,18,90.0,25,83.3,0.8635,0.9684,0
