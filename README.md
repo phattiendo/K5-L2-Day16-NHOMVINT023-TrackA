@@ -11,12 +11,13 @@
 - [evidence/dev_slice_metrics.csv](evidence/dev_slice_metrics.csv) — Độ phủ recall theo lát cắt chiều cao trên tập `dev`.
 - [evidence/ablation_methods.csv](evidence/ablation_methods.csv) — *(+15đ thử thách bổ sung)* So sánh 5 phương pháp đơn lẻ/tổng hợp và 5 phép loại bỏ thành phần (ablation) tại `K ∈ {10, 15, 20, 30}` cùng AP/AUROC trên toàn kho `pool`.
 - [evidence/multi_seed_baseline.csv](evidence/multi_seed_baseline.csv) — *(+15đ thử thách bổ sung)* Phân phối đối chứng ngẫu nhiên qua 100 seed (`0..99`).
-- [evidence/charts/](evidence/charts/) — Biểu đồ phân tích lỗi trên `dev`, so sánh các phương pháp trên `pool` và kiểm toán quản trị dữ liệu ([data_governance_audit.png](evidence/charts/data_governance_audit.png)).
+- [evidence/charts/](evidence/charts/) — Biểu đồ phân tích lỗi trên `dev`, so sánh các phương pháp trên `pool`, kiểm toán quản trị dữ liệu ([data_governance_audit.png](evidence/charts/data_governance_audit.png)) và kiểm định thống kê ablation + 100-seed ([ablation_stats_analysis.png](evidence/charts/ablation_stats_analysis.png)).
 - [evidence/data_governance_audit.json](evidence/data_governance_audit.json) — Báo cáo kiểm toán chi tiết giấy phép COCO/Flickr, phân phối cosine chéo tập (`5.239` cặp) & trong kho `pool` (`14.196` cặp) và kiểm tra chống rò rỉ.
+- [evidence/ablation_stats_report.json](evidence/ablation_stats_report.json) — Báo cáo tái lập không nhãn 10 phương pháp, đóng góp biên từng thành phần, ma trận Spearman/Jaccard, khoảng tin cậy Wilson 95% và kiểm định Fisher/Hypergeometric.
 - [evidence/overlays/](evidence/overlays/) — 7 ảnh minh họa trực quan (3 ca trúng, 2 ca báo sai của `proposed`, 1 ca trượt của `baseline`, 1 ca bỏ sót ngoài top-20) kèm đầy đủ ghi công nguồn & giấy phép CC.
-- [src/run_poc.py](src/run_poc.py), [src/validate_submission.py](src/validate_submission.py) & [src/audit_data_governance.py](src/audit_data_governance.py) — Mã nguồn PoC chạy lại được trên CPU, bộ kiểm tra tự động toàn vẹn bài nộp và script kiểm toán quản trị dữ liệu độc lập.
-- [tests/test_data_governance.py](tests/test_data_governance.py) — Bộ `unittest` tự động kiểm chứng manifest, phân loại giấy phép, không rò rỉ dữ liệu và tái lập xếp hạng không nhãn.
-- [docs/DEMO_GUIDE_DINH_THANH_VINH.md](docs/DEMO_GUIDE_DINH_THANH_VINH.md) — Tài liệu chuẩn bị demo & phản biện Q&A cho phần Quản trị dữ liệu.
+- [src/run_poc.py](src/run_poc.py), [src/validate_submission.py](src/validate_submission.py), [src/audit_data_governance.py](src/audit_data_governance.py) & [src/analyze_ablation_stats.py](src/analyze_ablation_stats.py) — Mã nguồn PoC chạy lại được trên CPU, kiểm tra toàn vẹn bài nộp, kiểm toán quản trị dữ liệu và kiểm định thống kê ablation độc lập.
+- [tests/test_data_governance.py](tests/test_data_governance.py) & [tests/test_ablation_stats.py](tests/test_ablation_stats.py) — Bộ `unittest` tự động kiểm chứng manifest, phân loại giấy phép, không rò rỉ dữ liệu, ablation, 100-seed và tính di động của notebook.
+- [docs/DEMO_GUIDE_DINH_THANH_VINH.md](docs/DEMO_GUIDE_DINH_THANH_VINH.md) & [docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md](docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md) — Tài liệu chuẩn bị demo & phản biện Q&A cho phần Quản trị dữ liệu và phần Ablation/Thống kê.
 - [notebooks/day16_trackA_poc.ipynb](notebooks/day16_trackA_poc.ipynb) — Notebook tổng hợp có đầy đủ kết quả chạy thực tế và hình ảnh.
 
 ---
@@ -106,6 +107,12 @@
    python -m unittest discover -s tests -v
    ```
 
+5. **Kiểm định độc lập Ablation, 100-seed & tính di động Notebook (chạy thuần thư viện chuẩn Python với `--no-plot`, hoặc kèm `matplotlib` để xuất biểu đồ):**
+   ```bash
+   python3 src/analyze_ablation_stats.py --no-plot
+   python3 -m unittest tests/test_ablation_stats.py -v
+   ```
+
 ---
 
 ### Đối chứng và kết quả
@@ -135,11 +142,16 @@
 | `Ablation_no_SAHI` | Hybrid bỏ SAHI | 100,0% | 100,0% | **85,0% (17/20)** | 86,7% | 0,9042 | 0,9744 |
 | `Ablation_no_Unc` | Hybrid bỏ Low-Conf | 90,0% | 93,3% | **85,0% (17/20)** | 80,0% | 0,8364 | 0,9680 |
 | `Ablation_no_Emb` | Hybrid bỏ EmbSim | 90,0% | 93,3% | **90,0% (18/20)** | 83,3% | 0,8646 | 0,9684 |
+| `Ablation_no_Div` | Hybrid bỏ Diversity Guard | 90,0% | 93,3% | **90,0% (18/20)** | 83,3% | 0,8635 | 0,9684 |
 | `proposed` | **Hybrid (FPN+SAHI+Unc+Emb) + Div** | 90,0% | 93,3% | **90,0% (18/20)** | **83,3%** | **0,8635** | **0,9684** |
 
 ![Method comparison and Precision@K](evidence/charts/method_comparison.png)
 
-> **Nhận xét trung thực từ Ablation:** Trong kho 169 ảnh COCO này, `M4_fpn_disagreement` đơn lẻ đạt **20/20 (100%)** tại `K = 20` và `AP = 0,9224`, cao hơn `proposed` (`18/20 = 90%`, `AP = 0,8635`) vì các trọng số `0,25·SAHI + 0,15·Unc + 0,10·Emb` đã đẩy 2 ca false positive của SAHI/Low-Conf vào top-20. Ngược lại, tại `K = 30`, `proposed` đạt **25/30 (83,3%)** vượt `M4` (**24/30 = 80,0%**), và khi không có mô hình nặng FPN (`Ablation_no_FPN`: chỉ dùng chính SSDlite320 qua SAHI + Low-Conf + EmbSim), hệ thống vẫn đạt **15/20 (75,0%)**, gấp 3× so với ngẫu nhiên!
+![Ablation and 100-seed statistical analysis](evidence/charts/ablation_stats_analysis.png)
+
+> **Nhận xét trung thực từ Ablation:** Trong kho 169 ảnh COCO này, `M4_fpn_disagreement` đơn lẻ đạt **20/20 (100%)** tại `K = 20` và `AP = 0,9224`, cao hơn `proposed` (`18/20 = 90%`, `AP = 0,8635`) vì các trọng số `0,25·SAHI + 0,15·Unc + 0,10·Emb` đã đẩy 2 ca false positive của SAHI/Low-Conf vào top-20; nhóm giữ nguyên công thức đã chốt trên `dev` để tuân thủ nguyên tắc *zero-leakage* (Slide 51). Ngược lại, tại `K = 30`, `proposed` đạt **25/30 (83,3%)** vượt `M4` (**24/30 = 80,0%**), và khi không có mô hình nặng FPN (`Ablation_no_FPN`: chỉ dùng chính SSDlite320 qua SAHI + Low-Conf + EmbSim), hệ thống vẫn đạt **15/20 (75,0%)**, gấp 3× so với ngẫu nhiên!
+>
+> **Về `Ablation_no_Div` (`diversity_skipped = 0`):** Trên toàn bộ `14.196` cặp nội bộ kho `pool` (các ảnh Flickr độc lập), cặp gần nhau nhất chỉ có ResNet18 cosine `0,8531 < 0,92` (và tối đa `0,8531` trong top-20 `proposed`), nên bộ lọc đa dạng chưa phải loại bỏ mẫu nào trên bộ COCO này. Tuy nhiên, cơ chế này vẫn đóng vai trò hàng rào bảo vệ (*guardrail*) bắt buộc khi triển khai trên luồng video/camera hành trình thực tế có nhiều khung hình liên tiếp (Slide 24). Về mặt thống kê tại `K = 20`, khoảng tin cậy **Wilson 95%** của `proposed` là **`[69,90%, 97,21%]`** tách biệt hoàn toàn với `baseline` **`[11,19%, 46,87%]`** (kiểm định Fisher một phía `p = 3,430 × 10⁻⁵`).
 
 ---
 
@@ -156,7 +168,7 @@
 2. **Phân tích các ca thất bại và ca đối chứng (`verified=false` & FN ngoài top-20):**
    - **Ca báo sai #1 — `coco-000000013291` (rank 7, `hybrid=0,793`, `fpn=0,900`, `sahi=0,985`, `CC BY 2.0`):** Toàn bộ 4 người chơi đĩa đều có kích thước lớn và đã được SSDlite320 phát hiện. Tuy nhiên cả FPN và SAHI đều tạo ra các hộp nhỏ giả (ví dụ mảnh cánh tay/phần cắt rìa trái của người mặc áo xanh không khớp `IoU >= 0,50` với hộp toàn thân của SSDlite320), khiến bộ xếp hạng lầm tưởng đó là một người nhỏ bị bỏ sót.
      ![Proposed False Alarm 1](evidence/overlays/proposed_fp_1_coco-000000013291.png)
-   - **Ca báo sai #2 — `coco-000000005001` (rank 16, `hybrid=0,694`, `fpn=0,932`, `CC BY 2.0`):** Đây là một phát hiện thú vị về **lỗi thiếu nhãn trong chính dữ liệu gốc COCO**: ở phía sau lễ cắt băng khánh thành có những khuôn mặt/đầu người thật nhỏ bị che khuất một phần mà FPN phát hiện được (`FPN 0,93`, `FPN 0,27`), nhưng nhãn gốc COCO không gán box cho các đầu người nhỏ này nên quy tắc tự động ghi `verified=false`.
+   - **Ca báo sai #2 — `coco-000000005001` (rank 16, `hybrid=0,694`, `fpn=0,932`, `CC BY 2.0`):** Đây là một phát hiện thú vị về **lỗi thiếu nhãn trong chính dữ liệu gốc COCO**: ở phía sau lễ cắt băng khánh thành có những khuôn mặt/đầu người thật nhỏ bị che khuất một phần mà FPN phát hiện được (`FPN 0,93`, `FPN 0,27`), nhưng nhãn gốc COCO không gán box cho các đầu người nhỏ này nên quy tắc tự động ghi `verified=false`. Thực tế `n_gt_person = 13` trên ảnh này phản ánh quy ước của COCO khi giới hạn số lượng box cá thể (`iscrowd=0`) và gộp đám đông dày đặc phía sau vào vùng `iscrowd=1`.
      ![Proposed False Alarm 2](evidence/overlays/proposed_fp_2_coco-000000005001.png)
    - **Ca đối chứng Baseline trượt — `coco-000000017029` (baseline rank 5, `hybrid=0,060`, `CC BY 2.0`):** Ảnh chỉ có chó bắt đĩa và ô tô, không có người (`n_gt_person=0`), cho thấy vì sao lấy mẫu ngẫu nhiên tiêu tốn 75% ngân sách gán nhãn (`15/20`) vào các ảnh không có lỗi mục tiêu.
      ![Baseline Miss 1](evidence/overlays/baseline_miss_1_coco-000000017029.png)
@@ -182,7 +194,7 @@
 | Thành viên | Mã học viên | Phần phụ trách chính | Phần hiểu & giải thích khi demo |
 |---|---|---|---|
 | **Võ Tiến Phát** | `2A202603130` | Triển khai code PoC (`src/run_poc.py`), script kiểm thử (`src/validate_submission.py`), chạy thực nghiệm & đóng gói notebook (`notebooks/day16_trackA_poc.ipynb`). | Chạy `python3 src/run_poc.py --demo-step`, giải thích quy trình tách nhãn chống rò rỉ và ca báo sai do hộp con `coco-000000013291`. |
-| **Nguyễn Khánh Tùng** | `2A202603144` | Nghiên cứu tài liệu kỹ thuật (FPN, SAHI, Uncertainty+Diversity `[R03]`), thiết kế giả thuyết, đối chứng & thử thách bổ sung ablation + 100-seed (`evidence/ablation_methods.csv`). | Giải thích vai trò từng thành phần qua bảng Ablation (`M1–M4`, bỏ từng thành phần) và kiểm định thống kê p-value. |
+| **Nguyễn Khánh Tùng** | `2A202603144` | Nghiên cứu tài liệu kỹ thuật (FPN, SAHI, Uncertainty+Diversity `[R03]`), thiết kế giả thuyết, đối chứng & thử thách bổ sung ablation + 100-seed (`evidence/ablation_methods.csv`); viết [src/analyze_ablation_stats.py](src/analyze_ablation_stats.py), [tests/test_ablation_stats.py](tests/test_ablation_stats.py), biểu đồ [ablation_stats_analysis.png](evidence/charts/ablation_stats_analysis.png), sửa lỗi đường dẫn chạy đa nền tảng của [notebooks/day16_trackA_poc.ipynb](notebooks/day16_trackA_poc.ipynb) & tài liệu [DEMO_GUIDE_NGUYEN_KHANH_TUNG.md](docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md). | Chạy `python3 src/analyze_ablation_stats.py --no-plot` & `unittest`, giải thích đóng góp biên qua bảng Ablation (`M1–M4`, 5 phép loại bỏ), vì sao `diversity_skipped=0`, khoảng tin cậy Wilson 95%, kiểm định Fisher & Hypergeometric p-value. |
 | **Đinh Thành Vinh** | `2A202603044` | Quản trị dữ liệu (`rights_checked_by=DinhThanhVinh`), kiểm tra giấy phép từng ảnh COCO/Flickr, lọc loại 100 ảnh ND, viết [src/audit_data_governance.py](src/audit_data_governance.py), [tests/test_data_governance.py](tests/test_data_governance.py), biểu đồ [data_governance_audit.png](evidence/charts/data_governance_audit.png), hỗ trợ chạy `--demo-step` offline trên Windows & chuẩn bị tài liệu demo. | Chạy `python src/audit_data_governance.py` & `unittest`, giải thích phân loại giấy phép (`75` thương mại BY/SA, `125` NC lab-only, `100` ND bị chặn), `0` trùng lặp SHA-256/dHash và phân bố cosine chéo tập (`5.239` cặp, max `0,8680 < 0,92`). |
 | **Phạm Đức Thọ** | `2A202603182` | Kiểm chứng bằng mắt trên 7 ảnh overlay, phân tích ca lỗi FP/FN, kiểm tra độ nhạy `h < 32 px` và hoàn thiện báo cáo `README.md`. | Trình bày trực quan 3 ca trúng và giải thích ca thiếu nhãn gốc `coco-000000005001` cùng các bước tiếp theo. |
 

@@ -1,0 +1,484 @@
+{
+  "schema": "day16-trackA-ablation-stats-v1",
+  "owner": "Nguyen Khanh Tung (2A202603144)",
+  "status": "PASS",
+  "errors": [],
+  "label_free_replay": {
+    "pool_count": 169,
+    "within_pool_pairs": 14196,
+    "within_pool_max_cosine": 0.8531,
+    "within_pool_pairs_ge_092": 0,
+    "proposed_top20_max_cosine": 0.8531,
+    "baseline_rank_exact_match": true,
+    "proposed_rank_exact_match": true,
+    "max_signal_abs_diff": 1e-06,
+    "diversity_skipped_by_method": {
+      "M1_resnet18_emb_sim": 0,
+      "M2_low_conf_small": 0,
+      "M3_sahi_tiled": 0,
+      "M4_fpn_disagreement": 0,
+      "Ablation_no_FPN": 0,
+      "Ablation_no_SAHI": 0,
+      "Ablation_no_Unc": 0,
+      "Ablation_no_Emb": 0,
+      "Ablation_no_Div": 0,
+      "proposed": 0
+    },
+    "spearman_rank_correlation_pool169": {
+      "M1_resnet18_emb_sim": {
+        "M1_resnet18_emb_sim": 1.0,
+        "M2_low_conf_small": 0.477,
+        "M3_sahi_tiled": 0.2579,
+        "M4_fpn_disagreement": 0.3114,
+        "proposed": 0.6242
+      },
+      "M2_low_conf_small": {
+        "M1_resnet18_emb_sim": 0.477,
+        "M2_low_conf_small": 1.0,
+        "M3_sahi_tiled": 0.5005,
+        "M4_fpn_disagreement": 0.6178,
+        "proposed": 0.8162
+      },
+      "M3_sahi_tiled": {
+        "M1_resnet18_emb_sim": 0.2579,
+        "M2_low_conf_small": 0.5005,
+        "M3_sahi_tiled": 1.0,
+        "M4_fpn_disagreement": 0.4974,
+        "proposed": 0.5407
+      },
+      "M4_fpn_disagreement": {
+        "M1_resnet18_emb_sim": 0.3114,
+        "M2_low_conf_small": 0.6178,
+        "M3_sahi_tiled": 0.4974,
+        "M4_fpn_disagreement": 1.0,
+        "proposed": 0.8289
+      },
+      "proposed": {
+        "M1_resnet18_emb_sim": 0.6242,
+        "M2_low_conf_small": 0.8162,
+        "M3_sahi_tiled": 0.5407,
+        "M4_fpn_disagreement": 0.8289,
+        "proposed": 1.0
+      }
+    },
+    "top20_jaccard_overlap": {
+      "baseline_seed16": {
+        "baseline_seed16": 1.0,
+        "M1_resnet18_emb_sim": 0.1111,
+        "M2_low_conf_small": 0.0526,
+        "M3_sahi_tiled": 0.0526,
+        "M4_fpn_disagreement": 0.0526,
+        "Ablation_no_FPN": 0.0526,
+        "proposed": 0.0811
+      },
+      "M1_resnet18_emb_sim": {
+        "baseline_seed16": 0.1111,
+        "M1_resnet18_emb_sim": 1.0,
+        "M2_low_conf_small": 0.0811,
+        "M3_sahi_tiled": 0.0526,
+        "M4_fpn_disagreement": 0.0526,
+        "Ablation_no_FPN": 0.0811,
+        "proposed": 0.1111
+      },
+      "M2_low_conf_small": {
+        "baseline_seed16": 0.0526,
+        "M1_resnet18_emb_sim": 0.0811,
+        "M2_low_conf_small": 1.0,
+        "M3_sahi_tiled": 0.4286,
+        "M4_fpn_disagreement": 0.3793,
+        "Ablation_no_FPN": 0.5385,
+        "proposed": 0.5385
+      },
+      "M3_sahi_tiled": {
+        "baseline_seed16": 0.0526,
+        "M1_resnet18_emb_sim": 0.0526,
+        "M2_low_conf_small": 0.4286,
+        "M3_sahi_tiled": 1.0,
+        "M4_fpn_disagreement": 0.4286,
+        "Ablation_no_FPN": 0.8182,
+        "proposed": 0.5385
+      },
+      "M4_fpn_disagreement": {
+        "baseline_seed16": 0.0526,
+        "M1_resnet18_emb_sim": 0.0526,
+        "M2_low_conf_small": 0.3793,
+        "M3_sahi_tiled": 0.4286,
+        "M4_fpn_disagreement": 1.0,
+        "Ablation_no_FPN": 0.4286,
+        "proposed": 0.6
+      },
+      "Ablation_no_FPN": {
+        "baseline_seed16": 0.0526,
+        "M1_resnet18_emb_sim": 0.0811,
+        "M2_low_conf_small": 0.5385,
+        "M3_sahi_tiled": 0.8182,
+        "M4_fpn_disagreement": 0.4286,
+        "Ablation_no_FPN": 1.0,
+        "proposed": 0.6667
+      },
+      "proposed": {
+        "baseline_seed16": 0.0811,
+        "M1_resnet18_emb_sim": 0.1111,
+        "M2_low_conf_small": 0.5385,
+        "M3_sahi_tiled": 0.5385,
+        "M4_fpn_disagreement": 0.6,
+        "Ablation_no_FPN": 0.6667,
+        "proposed": 1.0
+      }
+    }
+  },
+  "ablation_audit": {
+    "method_count": 11,
+    "method_ids": [
+      "baseline_seed16",
+      "M1_resnet18_emb_sim",
+      "M2_low_conf_small",
+      "M3_sahi_tiled",
+      "M4_fpn_disagreement",
+      "Ablation_no_FPN",
+      "Ablation_no_SAHI",
+      "Ablation_no_Unc",
+      "Ablation_no_Emb",
+      "Ablation_no_Div",
+      "proposed"
+    ],
+    "marginal_contributions_proposed_minus_ablation": [
+      {
+        "component": "FPN",
+        "ablation_id": "Ablation_no_FPN",
+        "hybrid_weight": 0.5,
+        "delta_hit_at_10": 1,
+        "delta_hit_at_15": 2,
+        "delta_hit_at_20": 3,
+        "delta_prec_at_20_pp": 15.0,
+        "delta_hit_at_30": 6,
+        "delta_prec_at_30_pp": 20.0,
+        "delta_pool_ap": 0.2119,
+        "delta_pool_auroc": 0.0884
+      },
+      {
+        "component": "SAHI",
+        "ablation_id": "Ablation_no_SAHI",
+        "hybrid_weight": 0.25,
+        "delta_hit_at_10": -1,
+        "delta_hit_at_15": -1,
+        "delta_hit_at_20": 1,
+        "delta_prec_at_20_pp": 5.0,
+        "delta_hit_at_30": -1,
+        "delta_prec_at_30_pp": -3.4,
+        "delta_pool_ap": -0.0407,
+        "delta_pool_auroc": -0.006
+      },
+      {
+        "component": "LowConf",
+        "ablation_id": "Ablation_no_Unc",
+        "hybrid_weight": 0.15,
+        "delta_hit_at_10": 0,
+        "delta_hit_at_15": 0,
+        "delta_hit_at_20": 1,
+        "delta_prec_at_20_pp": 5.0,
+        "delta_hit_at_30": 1,
+        "delta_prec_at_30_pp": 3.3,
+        "delta_pool_ap": 0.0271,
+        "delta_pool_auroc": 0.0004
+      },
+      {
+        "component": "EmbSim",
+        "ablation_id": "Ablation_no_Emb",
+        "hybrid_weight": 0.1,
+        "delta_hit_at_10": 0,
+        "delta_hit_at_15": 0,
+        "delta_hit_at_20": 0,
+        "delta_prec_at_20_pp": 0.0,
+        "delta_hit_at_30": 0,
+        "delta_prec_at_30_pp": 0.0,
+        "delta_pool_ap": -0.0011,
+        "delta_pool_auroc": 0.0
+      },
+      {
+        "component": "DivGuard",
+        "ablation_id": "Ablation_no_Div",
+        "hybrid_weight": null,
+        "delta_hit_at_10": 0,
+        "delta_hit_at_15": 0,
+        "delta_hit_at_20": 0,
+        "delta_prec_at_20_pp": 0.0,
+        "delta_hit_at_30": 0,
+        "delta_prec_at_30_pp": 0.0,
+        "delta_pool_ap": 0.0,
+        "delta_pool_auroc": 0.0
+      }
+    ],
+    "verification_details_signal_separation": {
+      "proposed": {
+        "n_verified_true": 18,
+        "n_verified_false": 2,
+        "signals": {
+          "s_fpn": {
+            "true_mean": 0.9842,
+            "true_median": 0.9902,
+            "false_mean": 0.9163,
+            "false_median": 0.9163
+          },
+          "s_sahi": {
+            "true_mean": 0.3893,
+            "true_median": 0.3697,
+            "false_mean": 0.6256,
+            "false_median": 0.6256
+          },
+          "s_unc": {
+            "true_mean": 0.6669,
+            "true_median": 0.6706,
+            "false_mean": 0.3825,
+            "false_median": 0.3825
+          },
+          "s_emb": {
+            "true_mean": 0.692,
+            "true_median": 0.7,
+            "false_mean": 0.7193,
+            "false_median": 0.7193
+          },
+          "s_hybrid": {
+            "true_mean": 0.7586,
+            "true_median": 0.7639,
+            "false_mean": 0.7438,
+            "false_median": 0.7438
+          }
+        }
+      },
+      "baseline": {
+        "n_verified_true": 5,
+        "n_verified_false": 15,
+        "signals": {
+          "s_fpn": {
+            "true_mean": 0.8803,
+            "true_median": 0.9552,
+            "false_mean": 0.0254,
+            "false_median": 0.0
+          },
+          "s_sahi": {
+            "true_mean": 0.2298,
+            "true_median": 0.2601,
+            "false_mean": 0.0,
+            "false_median": 0.0
+          },
+          "s_unc": {
+            "true_mean": 0.3793,
+            "true_median": 0.3426,
+            "false_mean": 0.1243,
+            "false_median": 0.0
+          },
+          "s_emb": {
+            "true_mean": 0.704,
+            "true_median": 0.724,
+            "false_mean": 0.6469,
+            "false_median": 0.6392
+          },
+          "s_hybrid": {
+            "true_mean": 0.6249,
+            "true_median": 0.66,
+            "false_mean": 0.0961,
+            "false_median": 0.0644
+          }
+        }
+      }
+    }
+  },
+  "statistical_validation": {
+    "pool_population": {
+      "N": 169,
+      "M_lt64": 35,
+      "prevalence_lt64_pct": 20.71
+    },
+    "multi_seed_100": {
+      "n_seeds": 100,
+      "mean_hits": 4.16,
+      "std_hits": 1.79,
+      "median_hits": 4.0,
+      "min_hits": 0,
+      "max_hits": 9,
+      "seed16_hits": 5,
+      "mc_p_value_ge_18": 0.0,
+      "histogram_hits": {
+        "0": 1,
+        "1": 7,
+        "2": 10,
+        "3": 16,
+        "4": 26,
+        "5": 16,
+        "6": 16,
+        "7": 4,
+        "8": 3,
+        "9": 1
+      }
+    },
+    "theoretical_hypergeometric": {
+      "mean_hits": 4.142,
+      "std_hits": 1.7067,
+      "proposed_p_value_ge_18": 8.8957e-13
+    },
+    "proposed_vs_baseline_seed16": {
+      "fisher_exact_one_sided_p": 3.4303e-05,
+      "baseline_wilson_95_ci_pct": [
+        11.19,
+        46.87
+      ],
+      "proposed_wilson_95_ci_pct": [
+        69.9,
+        97.21
+      ]
+    },
+    "sensitivity_lt32_stats": {
+      "M_lt32": 26,
+      "baseline_hits": 1,
+      "proposed_hits": 16,
+      "proposed_hypergeom_p": 1.9584e-12,
+      "fisher_exact_one_sided_p": 1.1049e-06
+    },
+    "method_stats_k20": [
+      {
+        "method_id": "baseline_seed16",
+        "method_name": "Random Baseline (seed=16)",
+        "hit_at_20": 5,
+        "precision_at_20_pct": 25.0,
+        "wilson_95_ci_pct": [
+          11.19,
+          46.87
+        ],
+        "hypergeom_p_ge": 0.40035,
+        "pool_ap": 0.2071,
+        "pool_auroc": 0.5
+      },
+      {
+        "method_id": "M1_resnet18_emb_sim",
+        "method_name": "ResNet18 Seed Embedding Sim",
+        "hit_at_20": 6,
+        "precision_at_20_pct": 30.0,
+        "wilson_95_ci_pct": [
+          14.55,
+          51.9
+        ],
+        "hypergeom_p_ge": 0.20771,
+        "pool_ap": 0.3359,
+        "pool_auroc": 0.7166
+      },
+      {
+        "method_id": "M2_low_conf_small",
+        "method_name": "Low-Conf Small Person (SSDlite)",
+        "hit_at_20": 15,
+        "precision_at_20_pct": 75.0,
+        "wilson_95_ci_pct": [
+          53.13,
+          88.81
+        ],
+        "hypergeom_p_ge": 2.4709e-08,
+        "pool_ap": 0.6453,
+        "pool_auroc": 0.882
+      },
+      {
+        "method_id": "M3_sahi_tiled",
+        "method_name": "SAHI 2x2 Tiled SSDlite",
+        "hit_at_20": 14,
+        "precision_at_20_pct": 70.0,
+        "wilson_95_ci_pct": [
+          48.1,
+          85.45
+        ],
+        "hypergeom_p_ge": 3.8618e-07,
+        "pool_ap": 0.5055,
+        "pool_auroc": 0.7012
+      },
+      {
+        "method_id": "M4_fpn_disagreement",
+        "method_name": "FasterRCNN-FPN Disagreement",
+        "hit_at_20": 20,
+        "precision_at_20_pct": 100.0,
+        "wilson_95_ci_pct": [
+          83.89,
+          100.0
+        ],
+        "hypergeom_p_ge": 7.0502e-17,
+        "pool_ap": 0.9224,
+        "pool_auroc": 0.9763
+      },
+      {
+        "method_id": "Ablation_no_FPN",
+        "method_name": "Ablation: Hybrid - FPN",
+        "hit_at_20": 15,
+        "precision_at_20_pct": 75.0,
+        "wilson_95_ci_pct": [
+          53.13,
+          88.81
+        ],
+        "hypergeom_p_ge": 2.4709e-08,
+        "pool_ap": 0.6516,
+        "pool_auroc": 0.88
+      },
+      {
+        "method_id": "Ablation_no_SAHI",
+        "method_name": "Ablation: Hybrid - SAHI",
+        "hit_at_20": 17,
+        "precision_at_20_pct": 85.0,
+        "wilson_95_ci_pct": [
+          63.96,
+          94.76
+        ],
+        "hypergeom_p_ge": 3.9508e-11,
+        "pool_ap": 0.9042,
+        "pool_auroc": 0.9744
+      },
+      {
+        "method_id": "Ablation_no_Unc",
+        "method_name": "Ablation: Hybrid - LowConf",
+        "hit_at_20": 17,
+        "precision_at_20_pct": 85.0,
+        "wilson_95_ci_pct": [
+          63.96,
+          94.76
+        ],
+        "hypergeom_p_ge": 3.9508e-11,
+        "pool_ap": 0.8364,
+        "pool_auroc": 0.968
+      },
+      {
+        "method_id": "Ablation_no_Emb",
+        "method_name": "Ablation: Hybrid - EmbSim",
+        "hit_at_20": 18,
+        "precision_at_20_pct": 90.0,
+        "wilson_95_ci_pct": [
+          69.9,
+          97.21
+        ],
+        "hypergeom_p_ge": 8.8957e-13,
+        "pool_ap": 0.8646,
+        "pool_auroc": 0.9684
+      },
+      {
+        "method_id": "Ablation_no_Div",
+        "method_name": "Ablation: Hybrid - DivGuard",
+        "hit_at_20": 18,
+        "precision_at_20_pct": 90.0,
+        "wilson_95_ci_pct": [
+          69.9,
+          97.21
+        ],
+        "hypergeom_p_ge": 8.8957e-13,
+        "pool_ap": 0.8635,
+        "pool_auroc": 0.9684
+      },
+      {
+        "method_id": "proposed",
+        "method_name": "Proposed: Hybrid + DivGuard",
+        "hit_at_20": 18,
+        "precision_at_20_pct": 90.0,
+        "wilson_95_ci_pct": [
+          69.9,
+          97.21
+        ],
+        "hypergeom_p_ge": 8.8957e-13,
+        "pool_ap": 0.8635,
+        "pool_auroc": 0.9684
+      }
+    ]
+  }
+}
