@@ -11,9 +11,12 @@
 - [evidence/dev_slice_metrics.csv](evidence/dev_slice_metrics.csv) — Độ phủ recall theo lát cắt chiều cao trên tập `dev`.
 - [evidence/ablation_methods.csv](evidence/ablation_methods.csv) — *(+15đ thử thách bổ sung)* So sánh 5 phương pháp đơn lẻ/tổng hợp và 5 phép loại bỏ thành phần (ablation) tại `K ∈ {10, 15, 20, 30}` cùng AP/AUROC trên toàn kho `pool`.
 - [evidence/multi_seed_baseline.csv](evidence/multi_seed_baseline.csv) — *(+15đ thử thách bổ sung)* Phân phối đối chứng ngẫu nhiên qua 100 seed (`0..99`).
-- [evidence/charts/](evidence/charts/) — Biểu đồ phân tích lỗi trên `dev` và so sánh các phương pháp trên `pool`.
+- [evidence/charts/](evidence/charts/) — Biểu đồ phân tích lỗi trên `dev`, so sánh các phương pháp trên `pool` và kiểm toán quản trị dữ liệu ([data_governance_audit.png](evidence/charts/data_governance_audit.png)).
+- [evidence/data_governance_audit.json](evidence/data_governance_audit.json) — Báo cáo kiểm toán chi tiết giấy phép COCO/Flickr, phân phối cosine chéo tập (`5.239` cặp) & trong kho `pool` (`14.196` cặp) và kiểm tra chống rò rỉ.
 - [evidence/overlays/](evidence/overlays/) — 7 ảnh minh họa trực quan (3 ca trúng, 2 ca báo sai của `proposed`, 1 ca trượt của `baseline`, 1 ca bỏ sót ngoài top-20) kèm đầy đủ ghi công nguồn & giấy phép CC.
-- [src/run_poc.py](src/run_poc.py) & [src/validate_submission.py](src/validate_submission.py) — Mã nguồn PoC chạy lại được hoàn toàn trên CPU và bộ kiểm tra tự động toàn vẹn bài nộp.
+- [src/run_poc.py](src/run_poc.py), [src/validate_submission.py](src/validate_submission.py) & [src/audit_data_governance.py](src/audit_data_governance.py) — Mã nguồn PoC chạy lại được trên CPU, bộ kiểm tra tự động toàn vẹn bài nộp và script kiểm toán quản trị dữ liệu độc lập.
+- [tests/test_data_governance.py](tests/test_data_governance.py) — Bộ `unittest` tự động kiểm chứng manifest, phân loại giấy phép, không rò rỉ dữ liệu và tái lập xếp hạng không nhãn.
+- [docs/DEMO_GUIDE_DINH_THANH_VINH.md](docs/DEMO_GUIDE_DINH_THANH_VINH.md) — Tài liệu chuẩn bị demo & phản biện Q&A cho phần Quản trị dữ liệu.
 - [notebooks/day16_trackA_poc.ipynb](notebooks/day16_trackA_poc.ipynb) — Notebook tổng hợp có đầy đủ kết quả chạy thực tế và hình ảnh.
 
 ---
@@ -90,11 +93,18 @@
    python3 src/validate_submission.py
    ```
 
-3. **Bước chạy nhanh khi demo trực tiếp (`< 3 giây`):**
+3. **Bước chạy nhanh khi demo trực tiếp (`< 3 giây`, hỗ trợ cả Windows & máy không có thư mục ảnh gốc Day 10):**
    ```bash
    python3 src/run_poc.py --demo-step
    ```
-   Lệnh này chạy lại toàn bộ Stage 0 (kiểm tra manifest/giấy phép), Stage 2a (phân tích lát cắt `dev`), Stage 2b (xếp hạng không nhãn trên `pool`), và Stage 3 (đối chiếu nhãn sau khi khóa danh sách) từ `outputs/inference_cache.json`.
+   Lệnh này chạy lại toàn bộ Stage 0 (kiểm tra manifest/giấy phép), Stage 2a (phân tích lát cắt `dev`), Stage 2b (xếp hạng không nhãn trên `pool`), và Stage 3 (đối chiếu nhãn sau khi khóa danh sách) từ `outputs/inference_cache.json`. Trên máy Windows hoặc máy không có thư mục `DAY10/data_source` cục bộ, lệnh tự động chuyển sang chế độ offline replay từ `data_manifest.csv` và `outputs/inference_cache.json` (hoặc gọi tường minh `python src/run_poc.py --offline-demo`).
+
+4. **Kiểm toán quản trị dữ liệu & chạy unit tests (Windows PowerShell / macOS / Linux):**
+   ```bash
+   python src/audit_data_governance.py
+   python src/validate_submission.py
+   python -m unittest discover -s tests -v
+   ```
 
 ---
 
@@ -173,7 +183,7 @@
 |---|---|---|---|
 | **Võ Tiến Phát** | `2A202603130` | Triển khai code PoC (`src/run_poc.py`), script kiểm thử (`src/validate_submission.py`), chạy thực nghiệm & đóng gói notebook (`notebooks/day16_trackA_poc.ipynb`). | Chạy `python3 src/run_poc.py --demo-step`, giải thích quy trình tách nhãn chống rò rỉ và ca báo sai do hộp con `coco-000000013291`. |
 | **Nguyễn Khánh Tùng** | `2A202603144` | Nghiên cứu tài liệu kỹ thuật (FPN, SAHI, Uncertainty+Diversity `[R03]`), thiết kế giả thuyết, đối chứng & thử thách bổ sung ablation + 100-seed (`evidence/ablation_methods.csv`). | Giải thích vai trò từng thành phần qua bảng Ablation (`M1–M4`, bỏ từng thành phần) và kiểm định thống kê p-value. |
-| **Đinh Thành Vinh** | `2A202603044` | Quản trị dữ liệu, kiểm tra giấy phép từng ảnh COCO/Flickr, lọc loại 100 ảnh ND, kiểm tra trùng SHA-256/dHash & hoàn thiện `data_manifest.csv`. | Giải thích quy trình phân loại giấy phép (`CC BY/SA/NC` vs `ND`), kiểm tra zero-duplicate và max cosine chéo tập `0,868`. |
+| **Đinh Thành Vinh** | `2A202603044` | Quản trị dữ liệu (`rights_checked_by=DinhThanhVinh`), kiểm tra giấy phép từng ảnh COCO/Flickr, lọc loại 100 ảnh ND, viết [src/audit_data_governance.py](src/audit_data_governance.py), [tests/test_data_governance.py](tests/test_data_governance.py), biểu đồ [data_governance_audit.png](evidence/charts/data_governance_audit.png), hỗ trợ chạy `--demo-step` offline trên Windows & chuẩn bị tài liệu demo. | Chạy `python src/audit_data_governance.py` & `unittest`, giải thích phân loại giấy phép (`75` thương mại BY/SA, `125` NC lab-only, `100` ND bị chặn), `0` trùng lặp SHA-256/dHash và phân bố cosine chéo tập (`5.239` cặp, max `0,8680 < 0,92`). |
 | **Phạm Đức Thọ** | `2A202603182` | Kiểm chứng bằng mắt trên 7 ảnh overlay, phân tích ca lỗi FP/FN, kiểm tra độ nhạy `h < 32 px` và hoàn thiện báo cáo `README.md`. | Trình bày trực quan 3 ca trúng và giải thích ca thiếu nhãn gốc `coco-000000005001` cùng các bước tiếp theo. |
 
 2. **Thử thách bổ sung (+15 điểm) đã hoàn thành:**

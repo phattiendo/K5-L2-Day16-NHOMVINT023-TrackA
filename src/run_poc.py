@@ -66,7 +66,7 @@ UNC_MIN_CONF = 0.05
 DIVERSITY_COS_THRESH = 0.92
 DIVERSITY_DHASH_THRESH = 6
 ACCESS_DATE = "2026-11-30"
-RIGHTS_CHECKED_BY = "VoTienPhat"
+RIGHTS_CHECKED_BY = "DinhThanhVinh"
 
 # COCO license IDs: ND licenses (3, 6) are blocked because overlays/derivatives are redistributed
 ALLOWED_LICENSE_IDS = {1, 2, 4, 5, 7, 8}
@@ -1438,6 +1438,119 @@ def render_overlays(
     return rendered
 
 
+def run_offline_demo_step() -> None:
+    """Portable offline demo replay using tracked manifest, cache, and locked evidence.
+
+    Runs without requiring the original Day 10 raw image folder and without
+    overwriting any locked primary submission artifacts.
+    """
+    t_start = time.time()
+    if not MANIFEST_PATH.exists():
+        raise FileNotFoundError(f"Missing manifest: {MANIFEST_PATH}")
+    if not CACHE_PATH.exists():
+        raise FileNotFoundError(f"Missing inference cache: {CACHE_PATH}")
+    if not SUMMARY_PATH.exists():
+        raise FileNotFoundError(f"Missing summary: {SUMMARY_PATH}")
+
+    with MANIFEST_PATH.open("r", encoding="utf-8", newline="") as f:
+        manifest_rows = list(csv.DictReader(f))
+    if len(manifest_rows) != 300:
+        raise RuntimeError(f"Expected 300 manifest rows, got {len(manifest_rows)}")
+
+    dev_rows = [r for r in manifest_rows if r["role"] == "dev"]
+    pool_rows = sorted([r for r in manifest_rows if r["role"] == "pool"], key=lambda x: x["sample_id"])
+    excl_rows = [r for r in manifest_rows if r["role"] == "excluded"]
+
+    active_shas: set[str] = set()
+    for r in dev_rows + pool_rows:
+        if r["rights_status"] != "allowed" or r["share_allowed"] != "yes":
+            raise RuntimeError(f"Non-allowed active row detected: {r['sample_id']}")
+        if "ND" in r["license_ref"] or "NoDerivs" in r["license_ref"]:
+            raise RuntimeError(f"ND license leaked into active role: {r['sample_id']}")
+        if r["checksum"] in active_shas:
+            raise RuntimeError(f"Duplicate SHA-256 in active manifest: {r['sample_id']}")
+        active_shas.add(r["checksum"])
+
+    cache = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+    summary = json.loads(SUMMARY_PATH.read_text(encoding="utf-8"))
+
+    dev_seed_ids = summary["dev_seed_ids"]
+    dev_seed_embs = np.array(
+        [cache["images"][sid]["resnet18_emb"] for sid in dev_seed_ids],
+        dtype=np.float32,
+    )
+    dev_embs = np.array(
+        [cache["images"][r["sample_id"]]["resnet18_emb"] for r in dev_rows],
+        dtype=np.float32,
+    )
+    pool_sids = [r["sample_id"] for r in pool_rows]
+    pool_embs = np.array(
+        [cache["images"][sid]["resnet18_emb"] for sid in pool_sids],
+        dtype=np.float32,
+    )
+    max_cross_split_cos = float(np.max(dev_embs @ pool_embs.T))
+
+    # Stage 2b label-free replay (zero pool label access)
+    signals_by_sid = {
+        sid: compute_unlabeled_signals(cache["images"][sid], dev_seed_embs)
+        for sid in pool_sids
+    }
+    baseline_k = random.Random(SEED).sample(pool_sids, TOP_K)
+    ranked_proposed = sorted(
+        [(sid, float(signals_by_sid[sid]["s_hybrid"])) for sid in pool_sids],
+        key=lambda x: (-x[1], x[0]),
+    )
+    # Note: Stage 0 already verified 0 dHash<=6 pairs across dev+pool; enforce cosine guard here.
+    proposed_k: list[str] = []
+    selected_embs: list[np.ndarray] = []
+    for sid, _ in ranked_proposed:
+        if len(proposed_k) >= TOP_K:
+            break
+        emb = np.array(cache["images"][sid]["resnet18_emb"], dtype=np.float32)
+        if selected_embs and max(float(np.dot(emb, prev)) for prev in selected_embs) >= DIVERSITY_COS_THRESH:
+            continue
+        proposed_k.append(sid)
+        selected_embs.append(emb)
+
+    # Verify exact rank-by-rank match against locked evidence/selected.csv
+    sel_path = EVIDENCE_DIR / "selected.csv"
+    with sel_path.open("r", encoding="utf-8", newline="") as f:
+        sel_rows = list(csv.DictReader(f))
+    locked_base = [r for r in sel_rows if r["method"] == "baseline"]
+    locked_prop = [r for r in sel_rows if r["method"] == "proposed"]
+    if [r["sample_id"] for r in locked_base] != baseline_k:
+        raise RuntimeError("Offline replay mismatch for baseline top-K vs evidence/selected.csv")
+    if [r["sample_id"] for r in locked_prop] != proposed_k:
+        raise RuntimeError("Offline replay mismatch for proposed top-K vs evidence/selected.csv")
+
+    base_hits = sum(1 for r in locked_base if r["verified"] == "true")
+    prop_hits = sum(1 for r in locked_prop if r["verified"] == "true")
+    k20 = summary["primary_k20"]
+    ms = summary["multi_seed_baseline_100"]
+    if base_hits != k20["baseline_hits"] or prop_hits != k20["proposed_hits"]:
+        raise RuntimeError("Hit count mismatch between selected.csv and outputs/summary.json")
+
+    print("\n=== DAY 16 TRACK A -- OFFLINE DEMO REPLAY VERIFIED ===")
+    print(
+        f"Manifest: total={len(manifest_rows)} (dev={len(dev_rows)}, pool={len(pool_rows)}, excluded={len(excl_rows)}) "
+        f"| Max dev-pool ResNet18 cosine: {max_cross_split_cos:.4f}"
+    )
+    print(f"Dev failure seeds: {len(dev_seed_ids)} | Note: dHash<=6 check verified at Stage 0 manifest build.")
+    print(f"Pool prevalence (h < 64px FN): {summary['pool_prevalence_lt64']['count']}/{summary['pool_prevalence_lt64']['total']} ({summary['pool_prevalence_lt64']['pct']:.2f}%)")
+    print(f"Baseline (random seed={SEED}) @ K={TOP_K}: {base_hits}/{TOP_K} ({k20['baseline_pct']:.1f}%) [20/20 rank match]")
+    print(f"Proposed (Hybrid + DivGuard) @ K={TOP_K}: {prop_hits}/{TOP_K} ({k20['proposed_pct']:.1f}%) [20/20 rank match]")
+    print(f"Delta: +{k20['delta_pp']:.1f} pp (lift: {k20['lift']:.2f}x) | Overlap: {len(k20['overlap_samples'])} image(s)")
+    print(
+        f"100-seed random baseline @ K={TOP_K}: {ms['mean_hits']:.2f} +/- {ms['std_hits']:.2f} ({ms['mean_pct']:.1f}%), "
+        f"range [{ms['min_hits']}, {ms['max_hits']}], MC p={ms['mc_p_value']:.4f}, hypergeom p={ms['hypergeom_p_value']:.3e}"
+    )
+    print(
+        f"Sensitivity (h < 32px FN) @ K={TOP_K}: baseline {summary['sensitivity_lt32_k20']['baseline_hits']}/{TOP_K} "
+        f"vs proposed {summary['sensitivity_lt32_k20']['proposed_hits']}/{TOP_K} (+{summary['sensitivity_lt32_k20']['delta_pp']:.1f} pp)"
+    )
+    print(f"Completed offline demo replay in {time.time() - t_start:.2f}s (zero files modified).")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Day 16 Track A PoC Runner")
     parser.add_argument(
@@ -1456,7 +1569,25 @@ def main() -> None:
         action="store_true",
         help="Fast live-demo verification step using cached inferences (skips re-drawing overlays).",
     )
+    parser.add_argument(
+        "--offline-demo",
+        action="store_true",
+        help="Run portable offline demo replay directly from tracked manifest, cache, and locked evidence.",
+    )
     args = parser.parse_args()
+
+    if args.offline_demo:
+        run_offline_demo_step()
+        return
+
+    calib_json = args.data_source / "coco_panoptic250_calib" / "panoptic.json"
+    if args.demo_step and not calib_json.exists():
+        print(
+            f"[Demo] Local Day10 data_source not found at {args.data_source}; "
+            "running portable offline demo replay from tracked manifest & inference cache."
+        )
+        run_offline_demo_step()
+        return
 
     t_start = time.time()
     records, image_paths = build_manifest(args.data_source)

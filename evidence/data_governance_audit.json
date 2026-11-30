@@ -1,0 +1,218 @@
+{
+  "schema": "day16-data-governance-audit-v1",
+  "group_id": "NHOMVINT023",
+  "auditor": "Dinh Thanh Vinh (2A202603044)",
+  "status": "PASS",
+  "error_count": 0,
+  "errors": [],
+  "manifest": {
+    "total_rows": 300,
+    "role_counts": {
+      "dev": 31,
+      "pool": 169,
+      "excluded": 100,
+      "active_total": 200
+    },
+    "rights_checked_by_counts": {
+      "DinhThanhVinh": 300
+    },
+    "exact_sha256_duplicates_active": 0,
+    "exact_sha256_duplicates_all": 0,
+    "dev_pool_overlap": 0
+  },
+  "licenses": {
+    "license_matrix": {
+      "CC BY 2.0": {
+        "dev": 9,
+        "pool": 43,
+        "excluded": 0,
+        "total": 52
+      },
+      "CC BY-SA 2.0": {
+        "dev": 0,
+        "pool": 23,
+        "excluded": 0,
+        "total": 23
+      },
+      "CC BY-NC 2.0": {
+        "dev": 10,
+        "pool": 29,
+        "excluded": 0,
+        "total": 39
+      },
+      "CC BY-NC-SA 2.0": {
+        "dev": 12,
+        "pool": 74,
+        "excluded": 0,
+        "total": 86
+      },
+      "CC BY-ND 2.0": {
+        "dev": 0,
+        "pool": 0,
+        "excluded": 19,
+        "total": 19
+      },
+      "CC BY-NC-ND 2.0": {
+        "dev": 0,
+        "pool": 0,
+        "excluded": 81,
+        "total": 81
+      }
+    },
+    "nd_total": 100,
+    "nd_properly_blocked": 100,
+    "nd_in_active": 0,
+    "readiness_tiers": {
+      "commercial_safe_by_sa": {
+        "dev": 9,
+        "pool": 66,
+        "total": 75
+      },
+      "lab_only_nc": {
+        "dev": 22,
+        "pool": 103,
+        "total": 125
+      },
+      "blocked_nd": {
+        "excluded": 100,
+        "total": 100
+      }
+    }
+  },
+  "similarity": {
+    "threshold_near_duplicate": 0.92,
+    "cross_split_dev_vs_pool": {
+      "n_pairs": 5239,
+      "min": 0.2744,
+      "mean": 0.5335,
+      "median": 0.5284,
+      "p95": 0.6605,
+      "p99": 0.7312,
+      "max": 0.868
+    },
+    "cross_split_pairs_ge_threshold": 0,
+    "top5_closest_cross_split_pairs": [
+      {
+        "dev_sample_id": "coco-000000060102",
+        "pool_sample_id": "coco-000000022935",
+        "cosine": 0.868,
+        "dev_license": "CC BY-NC-SA 2.0",
+        "pool_license": "CC BY-NC-SA 2.0"
+      },
+      {
+        "dev_sample_id": "coco-000000059386",
+        "pool_sample_id": "coco-000000022969",
+        "cosine": 0.8428,
+        "dev_license": "CC BY-NC-SA 2.0",
+        "pool_license": "CC BY-NC-SA 2.0"
+      },
+      {
+        "dev_sample_id": "coco-000000061747",
+        "pool_sample_id": "coco-000000000785",
+        "cosine": 0.8272,
+        "dev_license": "CC BY-NC 2.0",
+        "pool_license": "CC BY 2.0"
+      },
+      {
+        "dev_sample_id": "coco-000000061747",
+        "pool_sample_id": "coco-000000005529",
+        "cosine": 0.8053,
+        "dev_license": "CC BY-NC 2.0",
+        "pool_license": "CC BY-NC 2.0"
+      },
+      {
+        "dev_sample_id": "coco-000000062554",
+        "pool_sample_id": "coco-000000003501",
+        "cosine": 0.8041,
+        "dev_license": "CC BY 2.0",
+        "pool_license": "CC BY-SA 2.0"
+      }
+    ],
+    "within_pool": {
+      "n_pairs": 14196,
+      "min": 0.2701,
+      "mean": 0.5474,
+      "median": 0.5427,
+      "p95": 0.6655,
+      "p99": 0.7253,
+      "max": 0.8531
+    },
+    "within_pool_pairs_ge_threshold": 0,
+    "top5_closest_within_pool_pairs": [
+      {
+        "pool_sample_a": "coco-000000005586",
+        "pool_sample_b": "coco-000000012120",
+        "cosine": 0.8531
+      },
+      {
+        "pool_sample_a": "coco-000000002006",
+        "pool_sample_b": "coco-000000006040",
+        "cosine": 0.8435
+      },
+      {
+        "pool_sample_a": "coco-000000000885",
+        "pool_sample_b": "coco-000000019432",
+        "cosine": 0.8336
+      },
+      {
+        "pool_sample_a": "coco-000000005477",
+        "pool_sample_b": "coco-000000013348",
+        "cosine": 0.8326
+      },
+      {
+        "pool_sample_a": "coco-000000000785",
+        "pool_sample_b": "coco-000000005529",
+        "cosine": 0.8289
+      }
+    ]
+  },
+  "leakage_and_evidence": {
+    "cache_image_count": 200,
+    "excluded_in_cache": 0,
+    "selected_rows_verified": 40,
+    "details_rows_matched": 40,
+    "overlay_png_count": 7,
+    "overlays": [
+      {
+        "file": "baseline_miss_1_coco-000000017029.png",
+        "sample_id": "coco-000000017029",
+        "license": "CC BY 2.0"
+      },
+      {
+        "file": "pool_missed_fn_1_coco-000000001000.png",
+        "sample_id": "coco-000000001000",
+        "license": "CC BY 2.0"
+      },
+      {
+        "file": "proposed_fp_1_coco-000000013291.png",
+        "sample_id": "coco-000000013291",
+        "license": "CC BY 2.0"
+      },
+      {
+        "file": "proposed_fp_2_coco-000000005001.png",
+        "sample_id": "coco-000000005001",
+        "license": "CC BY 2.0"
+      },
+      {
+        "file": "proposed_hit_1_coco-000000014439.png",
+        "sample_id": "coco-000000014439",
+        "license": "CC BY 2.0"
+      },
+      {
+        "file": "proposed_hit_2_coco-000000007511.png",
+        "sample_id": "coco-000000007511",
+        "license": "CC BY-SA 2.0"
+      },
+      {
+        "file": "proposed_hit_3_coco-000000018491.png",
+        "sample_id": "coco-000000018491",
+        "license": "CC BY-SA 2.0"
+      }
+    ]
+  },
+  "label_free_replay": {
+    "baseline_rank_exact_match": true,
+    "proposed_rank_exact_match": true,
+    "max_s_hybrid_abs_diff": 0.0
+  }
+}
