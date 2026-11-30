@@ -11,13 +11,14 @@
 - [evidence/dev_slice_metrics.csv](evidence/dev_slice_metrics.csv) — Độ phủ recall theo lát cắt chiều cao trên tập `dev`.
 - [evidence/ablation_methods.csv](evidence/ablation_methods.csv) — *(+15đ thử thách bổ sung)* So sánh 5 phương pháp đơn lẻ/tổng hợp và 5 phép loại bỏ thành phần (ablation) tại `K ∈ {10, 15, 20, 30}` cùng AP/AUROC trên toàn kho `pool`.
 - [evidence/multi_seed_baseline.csv](evidence/multi_seed_baseline.csv) — *(+15đ thử thách bổ sung)* Phân phối đối chứng ngẫu nhiên qua 100 seed (`0..99`).
-- [evidence/charts/](evidence/charts/) — Biểu đồ phân tích lỗi trên `dev`, so sánh các phương pháp trên `pool`, kiểm toán quản trị dữ liệu ([data_governance_audit.png](evidence/charts/data_governance_audit.png)) và kiểm định thống kê ablation + 100-seed ([ablation_stats_analysis.png](evidence/charts/ablation_stats_analysis.png)).
+- [evidence/charts/](evidence/charts/) — Biểu đồ phân tích lỗi trên `dev`, so sánh các phương pháp trên `pool`, kiểm toán quản trị dữ liệu ([data_governance_audit.png](evidence/charts/data_governance_audit.png)), kiểm định thống kê ablation + 100-seed ([ablation_stats_analysis.png](evidence/charts/ablation_stats_analysis.png)) và kiểm định độ nhạy `h < 32 px` + phân tích lỗi FP/FN ([error_sensitivity_analysis.png](evidence/charts/error_sensitivity_analysis.png)).
 - [evidence/data_governance_audit.json](evidence/data_governance_audit.json) — Báo cáo kiểm toán chi tiết giấy phép COCO/Flickr, phân phối cosine chéo tập (`5.239` cặp) & trong kho `pool` (`14.196` cặp) và kiểm tra chống rò rỉ.
 - [evidence/ablation_stats_report.json](evidence/ablation_stats_report.json) — Báo cáo tái lập không nhãn 10 phương pháp, đóng góp biên từng thành phần, ma trận Spearman/Jaccard, khoảng tin cậy Wilson 95% và kiểm định Fisher/Hypergeometric.
+- [evidence/error_sensitivity_audit.json](evidence/error_sensitivity_audit.json) — Báo cáo kiểm định độ nhạy ngưỡng chiều cao (`h < 16..64 px`), kiểm tra toàn vẹn 7 ảnh overlay và chẩn đoán định lượng bộ lọc `IoA / inside_ratio` trên các ca FP/FN.
 - [evidence/overlays/](evidence/overlays/) — 7 ảnh minh họa trực quan (3 ca trúng, 2 ca báo sai của `proposed`, 1 ca trượt của `baseline`, 1 ca bỏ sót ngoài top-20) kèm đầy đủ ghi công nguồn & giấy phép CC.
-- [src/run_poc.py](src/run_poc.py), [src/validate_submission.py](src/validate_submission.py), [src/audit_data_governance.py](src/audit_data_governance.py) & [src/analyze_ablation_stats.py](src/analyze_ablation_stats.py) — Mã nguồn PoC chạy lại được trên CPU, kiểm tra toàn vẹn bài nộp, kiểm toán quản trị dữ liệu và kiểm định thống kê ablation độc lập.
-- [tests/test_data_governance.py](tests/test_data_governance.py) & [tests/test_ablation_stats.py](tests/test_ablation_stats.py) — Bộ `unittest` tự động kiểm chứng manifest, phân loại giấy phép, không rò rỉ dữ liệu, ablation, 100-seed và tính di động của notebook.
-- [docs/DEMO_GUIDE_DINH_THANH_VINH.md](docs/DEMO_GUIDE_DINH_THANH_VINH.md) & [docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md](docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md) — Tài liệu chuẩn bị demo & phản biện Q&A cho phần Quản trị dữ liệu và phần Ablation/Thống kê.
+- [src/run_poc.py](src/run_poc.py), [src/validate_submission.py](src/validate_submission.py), [src/audit_data_governance.py](src/audit_data_governance.py), [src/analyze_ablation_stats.py](src/analyze_ablation_stats.py) & [src/analyze_error_sensitivity.py](src/analyze_error_sensitivity.py) — Mã nguồn PoC chạy lại được trên CPU, kiểm tra toàn vẹn bài nộp, kiểm toán quản trị dữ liệu, kiểm định thống kê ablation và phân tích lỗi/độ nhạy độc lập.
+- [tests/test_data_governance.py](tests/test_data_governance.py), [tests/test_ablation_stats.py](tests/test_ablation_stats.py) & [tests/test_error_sensitivity.py](tests/test_error_sensitivity.py) — Bộ `unittest` tự động kiểm chứng manifest, phân loại giấy phép, không rò rỉ dữ liệu, ablation, 100-seed, độ nhạy `h < 32 px`, 7 ảnh overlay và tính di động của notebook.
+- [docs/DEMO_GUIDE_DINH_THANH_VINH.md](docs/DEMO_GUIDE_DINH_THANH_VINH.md), [docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md](docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md) & [docs/DEMO_GUIDE_PHAM_DUC_THO.md](docs/DEMO_GUIDE_PHAM_DUC_THO.md) — Tài liệu chuẩn bị demo & phản biện Q&A cho phần Quản trị dữ liệu, phần Ablation/Thống kê và phần Kiểm chứng overlay/Phân tích lỗi & Độ nhạy.
 - [notebooks/day16_trackA_poc.ipynb](notebooks/day16_trackA_poc.ipynb) — Notebook tổng hợp có đầy đủ kết quả chạy thực tế và hình ảnh.
 
 ---
@@ -113,6 +114,12 @@
    python3 -m unittest tests/test_ablation_stats.py -v
    ```
 
+6. **Kiểm định độ nhạy `h < 32 px`, 7 ảnh overlay & phân tích lỗi FP/FN (`IoA / inside_ratio`):**
+   ```bash
+   python3 src/analyze_error_sensitivity.py --no-plot
+   python3 -m unittest tests/test_error_sensitivity.py -v
+   ```
+
 ---
 
 ### Đối chứng và kết quả
@@ -181,9 +188,11 @@
    - **Hộp con trùng lên hộp cha:** Khi teacher FPN chỉ phát hiện một phần cơ thể (đầu/tay) nằm bên trong hộp người lớn của SSDlite320, `IoU < 0,50` khiến bộ chấm điểm tưởng là người nhỏ độc lập (như `coco-000000013291`).
 
 4. **Bước tiếp theo (Actionable Next Steps):**
-   - Bổ sung quy tắc **IoA (Intersection over Area của box nhỏ với box lớn đã phát hiện)** hoặc ngưỡng chứa trong (`inside_ratio < 0,80`) để loại các mảnh cắt một phần cơ thể như `coco-000000013291` trước khi xếp hạng.
+   - Bổ sung quy tắc **IoA (Intersection over Area của box nhỏ với box lớn đã phát hiện)** hoặc ngưỡng chứa trong (`inside_ratio < 0,80`) để loại các mảnh cắt một phần cơ thể như `coco-000000013291` trước khi xếp hạng. Kiểm định thực nghiệm trong [src/analyze_error_sensitivity.py](src/analyze_error_sensitivity.py) xác nhận ngưỡng `IoA >= 0,80` kéo `s_sahi` của `coco-000000013291` từ `0,9848 -> 0,0000` và `s_hybrid` từ `0,7935 -> 0,5473` (tự động loại khỏi top-20), trong khi giữ nguyên `s_fpn = 0,9324` của `coco-000000005001`.
    - Gửi 20 ảnh đã chọn (hoặc top-30) sang quy trình gán nhãn/kiểm tra rà soát lại các ca thiếu nhãn gốc như `coco-000000005001`.
    - Sau khi gán nhãn bổ sung, huấn luyện lại SSDlite320 (kèm giữ đủ mẫu thông thường, Slide 26) và đánh giá lại trên tập `test` độc lập tách theo cảnh/chuyến xe, đặc biệt trên dữ liệu camera hành trình thực tế của dự án.
+
+   ![Height sensitivity and top-20 FP/FN diagnosis](evidence/charts/error_sensitivity_analysis.png)
 
 ---
 
@@ -196,7 +205,7 @@
 | **Võ Tiến Phát** | `2A202603130` | Triển khai code PoC (`src/run_poc.py`), script kiểm thử (`src/validate_submission.py`), chạy thực nghiệm & đóng gói notebook (`notebooks/day16_trackA_poc.ipynb`). | Chạy `python3 src/run_poc.py --demo-step`, giải thích quy trình tách nhãn chống rò rỉ và ca báo sai do hộp con `coco-000000013291`. |
 | **Nguyễn Khánh Tùng** | `2A202603144` | Nghiên cứu tài liệu kỹ thuật (FPN, SAHI, Uncertainty+Diversity `[R03]`), thiết kế giả thuyết, đối chứng & thử thách bổ sung ablation + 100-seed (`evidence/ablation_methods.csv`); viết [src/analyze_ablation_stats.py](src/analyze_ablation_stats.py), [tests/test_ablation_stats.py](tests/test_ablation_stats.py), biểu đồ [ablation_stats_analysis.png](evidence/charts/ablation_stats_analysis.png), sửa lỗi đường dẫn chạy đa nền tảng của [notebooks/day16_trackA_poc.ipynb](notebooks/day16_trackA_poc.ipynb) & tài liệu [DEMO_GUIDE_NGUYEN_KHANH_TUNG.md](docs/DEMO_GUIDE_NGUYEN_KHANH_TUNG.md). | Chạy `python3 src/analyze_ablation_stats.py --no-plot` & `unittest`, giải thích đóng góp biên qua bảng Ablation (`M1–M4`, 5 phép loại bỏ), vì sao `diversity_skipped=0`, khoảng tin cậy Wilson 95%, kiểm định Fisher & Hypergeometric p-value. |
 | **Đinh Thành Vinh** | `2A202603044` | Quản trị dữ liệu (`rights_checked_by=DinhThanhVinh`), kiểm tra giấy phép từng ảnh COCO/Flickr, lọc loại 100 ảnh ND, viết [src/audit_data_governance.py](src/audit_data_governance.py), [tests/test_data_governance.py](tests/test_data_governance.py), biểu đồ [data_governance_audit.png](evidence/charts/data_governance_audit.png), hỗ trợ chạy `--demo-step` offline trên Windows & chuẩn bị tài liệu demo. | Chạy `python src/audit_data_governance.py` & `unittest`, giải thích phân loại giấy phép (`75` thương mại BY/SA, `125` NC lab-only, `100` ND bị chặn), `0` trùng lặp SHA-256/dHash và phân bố cosine chéo tập (`5.239` cặp, max `0,8680 < 0,92`). |
-| **Phạm Đức Thọ** | `2A202603182` | Kiểm chứng bằng mắt trên 7 ảnh overlay, phân tích ca lỗi FP/FN, kiểm tra độ nhạy `h < 32 px` và hoàn thiện báo cáo `README.md`. | Trình bày trực quan 3 ca trúng và giải thích ca thiếu nhãn gốc `coco-000000005001` cùng các bước tiếp theo. |
+| **Phạm Đức Thọ** | `2A202603182` | Kiểm chứng bằng mắt trên 7 ảnh overlay, phân tích ca lỗi FP/FN, kiểm tra độ nhạy `h < 32 px`, viết [src/analyze_error_sensitivity.py](src/analyze_error_sensitivity.py), [tests/test_error_sensitivity.py](tests/test_error_sensitivity.py), biểu đồ [error_sensitivity_analysis.png](evidence/charts/error_sensitivity_analysis.png), tài liệu [DEMO_GUIDE_PHAM_DUC_THO.md](docs/DEMO_GUIDE_PHAM_DUC_THO.md) và hoàn thiện báo cáo `README.md`. | Chạy `python src/analyze_error_sensitivity.py --no-plot` & `unittest`, trình bày trực quan 3 ca trúng, giải thích ca hộp con `coco-000000013291` (kiểm chứng lọc `IoA >= 0,80`), ca thiếu nhãn gốc `coco-000000005001`, độ nhạy `h < 32 px` (`16/20` vs `1/20`) cùng các bước tiếp theo. |
 
 2. **Thử thách bổ sung (+15 điểm) đã hoàn thành:**
    - So sánh 5 phương pháp (`baseline_seed16`, `M1`–`M4`, `proposed`) và 5 cấu hình ablation loại bỏ từng thành phần qua 4 mức ngân sách `K ∈ {10, 15, 20, 30}` + toàn kho AP/AUROC trong [evidence/ablation_methods.csv](evidence/ablation_methods.csv).

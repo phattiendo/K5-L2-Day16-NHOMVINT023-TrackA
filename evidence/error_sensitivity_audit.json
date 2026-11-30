@@ -1,0 +1,1106 @@
+{
+  "schema": "day16-trackA-error-sensitivity-v1",
+  "auditor": "Pham Duc Tho (2A202603182)",
+  "status": "passed",
+  "errors": [],
+  "sensitivity_sweep_k20": [
+    {
+      "threshold_px": 16,
+      "baseline_hits": 0,
+      "baseline_pct": 0.0,
+      "proposed_hits": 9,
+      "proposed_pct": 45.0,
+      "delta_pp": 45.0,
+      "lift": null,
+      "baseline_missed_instances": 0,
+      "proposed_missed_instances": 43
+    },
+    {
+      "threshold_px": 24,
+      "baseline_hits": 1,
+      "baseline_pct": 5.0,
+      "proposed_hits": 14,
+      "proposed_pct": 70.0,
+      "delta_pp": 65.0,
+      "lift": 14.0,
+      "baseline_missed_instances": 2,
+      "proposed_missed_instances": 61
+    },
+    {
+      "threshold_px": 32,
+      "baseline_hits": 1,
+      "baseline_pct": 5.0,
+      "proposed_hits": 16,
+      "proposed_pct": 80.0,
+      "delta_pp": 75.0,
+      "lift": 16.0,
+      "baseline_missed_instances": 3,
+      "proposed_missed_instances": 72
+    },
+    {
+      "threshold_px": 48,
+      "baseline_hits": 3,
+      "baseline_pct": 15.0,
+      "proposed_hits": 17,
+      "proposed_pct": 85.0,
+      "delta_pp": 70.0,
+      "lift": 5.67,
+      "baseline_missed_instances": 6,
+      "proposed_missed_instances": 88
+    },
+    {
+      "threshold_px": 64,
+      "baseline_hits": 5,
+      "baseline_pct": 25.0,
+      "proposed_hits": 18,
+      "proposed_pct": 90.0,
+      "delta_pp": 65.0,
+      "lift": 3.6,
+      "baseline_missed_instances": 9,
+      "proposed_missed_instances": 101
+    }
+  ],
+  "sensitivity_lt32_stats": {
+    "pool_prevalence_lt32": {
+      "count": 26,
+      "total": 169,
+      "pct": 15.38
+    },
+    "baseline_hits": 1,
+    "baseline_pct": 5.0,
+    "proposed_hits": 16,
+    "proposed_pct": 80.0,
+    "delta_pp": 75.0,
+    "lift": 16.0,
+    "exact_hypergeom_p_value": 1.9584e-12
+  },
+  "height_distribution_top20": {
+    "baseline_top20": {
+      "total_missed_small_instances": 9,
+      "images_with_error": 5,
+      "min_height_px": 21.1,
+      "median_height_px": 38.4,
+      "mean_height_px": 41.0,
+      "max_height_px": 61.7,
+      "count_lt_16px": 0,
+      "count_16_32px": 3,
+      "count_32_64px": 6
+    },
+    "proposed_top20": {
+      "total_missed_small_instances": 101,
+      "images_with_error": 18,
+      "min_height_px": 4.5,
+      "median_height_px": 19.2,
+      "mean_height_px": 24.8,
+      "max_height_px": 63.5,
+      "count_lt_16px": 43,
+      "count_16_32px": 29,
+      "count_32_64px": 29
+    }
+  },
+  "overlay_audit": [
+    {
+      "filename": "proposed_hit_1_coco-000000014439.png",
+      "sample_id": "coco-000000014439",
+      "category": "proposed_hit",
+      "png_width": 1472,
+      "png_height": 1161,
+      "file_size_kb": 2422.8,
+      "license_ref": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "expected_method": "proposed",
+      "expected_rank": 3,
+      "expected_verified": true,
+      "expected_n_fn_small": 8
+    },
+    {
+      "filename": "proposed_hit_2_coco-000000007511.png",
+      "sample_id": "coco-000000007511",
+      "category": "proposed_hit",
+      "png_width": 1472,
+      "png_height": 1248,
+      "file_size_kb": 1750.4,
+      "license_ref": "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)",
+      "expected_method": "proposed",
+      "expected_rank": 5,
+      "expected_verified": true,
+      "expected_n_fn_small": 12
+    },
+    {
+      "filename": "proposed_hit_3_coco-000000018491.png",
+      "sample_id": "coco-000000018491",
+      "category": "proposed_hit",
+      "png_width": 1472,
+      "png_height": 1214,
+      "file_size_kb": 1569.7,
+      "license_ref": "CC BY-SA 2.0 (https://creativecommons.org/licenses/by-sa/2.0/)",
+      "expected_method": "proposed",
+      "expected_rank": 8,
+      "expected_verified": true,
+      "expected_n_fn_small": 1
+    },
+    {
+      "filename": "proposed_fp_1_coco-000000013291.png",
+      "sample_id": "coco-000000013291",
+      "category": "proposed_fp_subbox",
+      "png_width": 1472,
+      "png_height": 1218,
+      "file_size_kb": 1556.3,
+      "license_ref": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "expected_method": "proposed",
+      "expected_rank": 7,
+      "expected_verified": false,
+      "expected_n_fn_small": 0
+    },
+    {
+      "filename": "proposed_fp_2_coco-000000005001.png",
+      "sample_id": "coco-000000005001",
+      "category": "proposed_fp_missing_gt",
+      "png_width": 1472,
+      "png_height": 1248,
+      "file_size_kb": 1708.6,
+      "license_ref": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "expected_method": "proposed",
+      "expected_rank": 16,
+      "expected_verified": false,
+      "expected_n_fn_small": 0
+    },
+    {
+      "filename": "baseline_miss_1_coco-000000017029.png",
+      "sample_id": "coco-000000017029",
+      "category": "baseline_miss",
+      "png_width": 1472,
+      "png_height": 1248,
+      "file_size_kb": 2187.7,
+      "license_ref": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "expected_method": "baseline",
+      "expected_rank": 5,
+      "expected_verified": false,
+      "expected_n_fn_small": 0
+    },
+    {
+      "filename": "pool_missed_fn_1_coco-000000001000.png",
+      "sample_id": "coco-000000001000",
+      "category": "pool_missed_fn",
+      "png_width": 1472,
+      "png_height": 1248,
+      "file_size_kb": 2667.2,
+      "license_ref": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)",
+      "expected_method": null,
+      "expected_rank": null,
+      "expected_verified": null,
+      "expected_n_fn_small": 2
+    }
+  ],
+  "error_case_diagnostics": {
+    "ioa_filter_threshold": 0.8,
+    "rank20_hybrid_cutoff": 0.634275,
+    "fp_1_subbox_coco_13291": {
+      "rank": 7,
+      "sample_id": "coco-000000013291",
+      "verified": false,
+      "n_gt_person": 4,
+      "n_fn_small_lt64": 0,
+      "s_hybrid_raw": 0.793464,
+      "s_hybrid_ioa_filtered": 0.547259,
+      "delta_hybrid": -0.246205,
+      "s_fpn_raw": 0.90016,
+      "s_fpn_filtered": 0.90016,
+      "s_sahi_raw": 0.98482,
+      "s_sahi_filtered": 0.0,
+      "fpn_subbox_flagged": 2,
+      "sahi_subbox_flagged": 5,
+      "top_fpn_candidate": {
+        "box": [
+          24.37,
+          165.43,
+          32.19,
+          181.83
+        ],
+        "height_px": 16.4,
+        "score": 0.90016,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          163.88,
+          135.52,
+          250.35,
+          199.49
+        ],
+        "height_px": 63.97,
+        "score": 0.98482,
+        "max_iou_prim": 0.4597,
+        "max_ioa_prim": 0.889,
+        "is_subbox": true
+      }
+    },
+    "fp_2_missing_gt_coco_5001": {
+      "rank": 16,
+      "sample_id": "coco-000000005001",
+      "verified": false,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 0,
+      "s_hybrid_raw": 0.694205,
+      "s_hybrid_ioa_filtered": 0.694205,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.93241,
+      "s_fpn_filtered": 0.93241,
+      "s_sahi_raw": 0.26629,
+      "s_sahi_filtered": 0.26629,
+      "fpn_subbox_flagged": 1,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          331.06,
+          52.74,
+          359.6,
+          100.78
+        ],
+        "height_px": 48.04,
+        "score": 0.93241,
+        "max_iou_prim": 0.0006,
+        "max_ioa_prim": 0.0274,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          328.51,
+          51.74,
+          358.57,
+          99.09
+        ],
+        "height_px": 47.35,
+        "score": 0.26629,
+        "max_iou_prim": 0.0003,
+        "max_ioa_prim": 0.0141,
+        "is_subbox": false
+      }
+    },
+    "baseline_miss_coco_17029": {
+      "rank": 5,
+      "n_gt_person": 0,
+      "s_hybrid": 0.06036,
+      "s_fpn": 0.0,
+      "s_sahi": 0.0
+    },
+    "pool_missed_fn_coco_1000": {
+      "sample_id": "coco-000000001000",
+      "s_fpn": 0.8932,
+      "s_sahi": 0.0,
+      "s_unc": 0.39,
+      "s_emb": 0.788751,
+      "s_hybrid": 0.583975,
+      "gap_to_rank20_cutoff": 0.0503
+    },
+    "tp_top20_unchanged_by_ioa_filter": 13,
+    "tp_top20_total": 18
+  },
+  "top20_proposed_ioa_impact": [
+    {
+      "rank": 1,
+      "sample_id": "coco-000000006471",
+      "verified": true,
+      "n_gt_person": 10,
+      "n_fn_small_lt64": 5,
+      "s_hybrid_raw": 0.899404,
+      "s_hybrid_ioa_filtered": 0.899404,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.98771,
+      "s_fpn_filtered": 0.98771,
+      "s_sahi_raw": 0.94143,
+      "s_sahi_filtered": 0.94143,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 1,
+      "top_fpn_candidate": {
+        "box": [
+          212.82,
+          72.43,
+          264.5,
+          130.8
+        ],
+        "height_px": 58.37,
+        "score": 0.98771,
+        "max_iou_prim": 0.2956,
+        "max_ioa_prim": 0.5441,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          213.25,
+          73.51,
+          264.43,
+          129.06
+        ],
+        "height_px": 55.55,
+        "score": 0.94143,
+        "max_iou_prim": 0.2873,
+        "max_ioa_prim": 0.5512,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 2,
+      "sample_id": "coco-000000009378",
+      "verified": true,
+      "n_gt_person": 9,
+      "n_fn_small_lt64": 6,
+      "s_hybrid_raw": 0.86323,
+      "s_hybrid_ioa_filtered": 0.791262,
+      "delta_hybrid": -0.071968,
+      "s_fpn_raw": 0.98792,
+      "s_fpn_filtered": 0.92339,
+      "s_sahi_raw": 0.72272,
+      "s_sahi_filtered": 0.56391,
+      "fpn_subbox_flagged": 5,
+      "sahi_subbox_flagged": 2,
+      "top_fpn_candidate": {
+        "box": [
+          425.57,
+          333.77,
+          484.09,
+          391.17
+        ],
+        "height_px": 57.4,
+        "score": 0.98792,
+        "max_iou_prim": 0.02,
+        "max_ioa_prim": 0.8185,
+        "is_subbox": true
+      },
+      "top_sahi_candidate": {
+        "box": [
+          413.62,
+          332.92,
+          484.96,
+          391.66
+        ],
+        "height_px": 58.74,
+        "score": 0.72272,
+        "max_iou_prim": 0.0256,
+        "max_ioa_prim": 0.8389,
+        "is_subbox": true
+      }
+    },
+    {
+      "rank": 3,
+      "sample_id": "coco-000000014439",
+      "verified": true,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 8,
+      "s_hybrid_raw": 0.847487,
+      "s_hybrid_ioa_filtered": 0.847487,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.99763,
+      "s_fpn_filtered": 0.99763,
+      "s_sahi_raw": 0.55437,
+      "s_sahi_filtered": 0.55437,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 1,
+      "top_fpn_candidate": {
+        "box": [
+          104.6,
+          45.1,
+          127.77,
+          93.69
+        ],
+        "height_px": 48.59,
+        "score": 0.99763,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          335.07,
+          41.53,
+          348.72,
+          81.98
+        ],
+        "height_px": 40.45,
+        "score": 0.55437,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 4,
+      "sample_id": "coco-000000005586",
+      "verified": true,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 12,
+      "s_hybrid_raw": 0.828666,
+      "s_hybrid_ioa_filtered": 0.808081,
+      "delta_hybrid": -0.020585,
+      "s_fpn_raw": 0.99709,
+      "s_fpn_filtered": 0.95592,
+      "s_sahi_raw": 0.4857,
+      "s_sahi_filtered": 0.4857,
+      "fpn_subbox_flagged": 1,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          130.89,
+          170.52,
+          200.56,
+          224.35
+        ],
+        "height_px": 53.83,
+        "score": 0.99709,
+        "max_iou_prim": 0.4525,
+        "max_ioa_prim": 1.0,
+        "is_subbox": true
+      },
+      "top_sahi_candidate": {
+        "box": [
+          272.11,
+          72.14,
+          294.72,
+          111.26
+        ],
+        "height_px": 39.12,
+        "score": 0.4857,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 5,
+      "sample_id": "coco-000000007511",
+      "verified": true,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 12,
+      "s_hybrid_raw": 0.806266,
+      "s_hybrid_ioa_filtered": 0.806266,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.99632,
+      "s_fpn_filtered": 0.99632,
+      "s_sahi_raw": 0.39122,
+      "s_sahi_filtered": 0.39122,
+      "fpn_subbox_flagged": 10,
+      "sahi_subbox_flagged": 1,
+      "top_fpn_candidate": {
+        "box": [
+          270.64,
+          273.84,
+          281.9,
+          305.35
+        ],
+        "height_px": 31.51,
+        "score": 0.99632,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          278.2,
+          274.81,
+          286.93,
+          299.39
+        ],
+        "height_px": 24.58,
+        "score": 0.39122,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 6,
+      "sample_id": "coco-000000017959",
+      "verified": true,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 11,
+      "s_hybrid_raw": 0.800848,
+      "s_hybrid_ioa_filtered": 0.800848,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.98135,
+      "s_fpn_filtered": 0.98135,
+      "s_sahi_raw": 0.57855,
+      "s_sahi_filtered": 0.57855,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          122.51,
+          339.53,
+          140.67,
+          401.1
+        ],
+        "height_px": 61.57,
+        "score": 0.98135,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          606.9,
+          344.61,
+          612.7,
+          354.43
+        ],
+        "height_px": 9.82,
+        "score": 0.57855,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 7,
+      "sample_id": "coco-000000013291",
+      "verified": false,
+      "n_gt_person": 4,
+      "n_fn_small_lt64": 0,
+      "s_hybrid_raw": 0.793464,
+      "s_hybrid_ioa_filtered": 0.547259,
+      "delta_hybrid": -0.246205,
+      "s_fpn_raw": 0.90016,
+      "s_fpn_filtered": 0.90016,
+      "s_sahi_raw": 0.98482,
+      "s_sahi_filtered": 0.0,
+      "fpn_subbox_flagged": 2,
+      "sahi_subbox_flagged": 5,
+      "top_fpn_candidate": {
+        "box": [
+          24.37,
+          165.43,
+          32.19,
+          181.83
+        ],
+        "height_px": 16.4,
+        "score": 0.90016,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          163.88,
+          135.52,
+          250.35,
+          199.49
+        ],
+        "height_px": 63.97,
+        "score": 0.98482,
+        "max_iou_prim": 0.4597,
+        "max_ioa_prim": 0.889,
+        "is_subbox": true
+      }
+    },
+    {
+      "rank": 8,
+      "sample_id": "coco-000000018491",
+      "verified": true,
+      "n_gt_person": 10,
+      "n_fn_small_lt64": 1,
+      "s_hybrid_raw": 0.784979,
+      "s_hybrid_ioa_filtered": 0.784979,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.944,
+      "s_fpn_filtered": 0.944,
+      "s_sahi_raw": 0.58803,
+      "s_sahi_filtered": 0.58803,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 1,
+      "top_fpn_candidate": {
+        "box": [
+          9.71,
+          81.49,
+          44.31,
+          145.39
+        ],
+        "height_px": 63.9,
+        "score": 0.944,
+        "max_iou_prim": 0.4777,
+        "max_ioa_prim": 0.592,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          168.97,
+          81.04,
+          210.18,
+          144.91
+        ],
+        "height_px": 63.87,
+        "score": 0.58803,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 9,
+      "sample_id": "coco-000000012120",
+      "verified": true,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 10,
+      "s_hybrid_raw": 0.780468,
+      "s_hybrid_ioa_filtered": 0.763893,
+      "delta_hybrid": -0.016575,
+      "s_fpn_raw": 0.9966,
+      "s_fpn_filtered": 0.9966,
+      "s_sahi_raw": 0.3317,
+      "s_sahi_filtered": 0.2654,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 1,
+      "top_fpn_candidate": {
+        "box": [
+          180.21,
+          82.62,
+          199.32,
+          135.56
+        ],
+        "height_px": 52.94,
+        "score": 0.9966,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          492.03,
+          209.95,
+          535.09,
+          255.43
+        ],
+        "height_px": 45.48,
+        "score": 0.3317,
+        "max_iou_prim": 0.2724,
+        "max_ioa_prim": 1.0,
+        "is_subbox": true
+      }
+    },
+    {
+      "rank": 10,
+      "sample_id": "coco-000000007281",
+      "verified": true,
+      "n_gt_person": 10,
+      "n_fn_small_lt64": 8,
+      "s_hybrid_raw": 0.774895,
+      "s_hybrid_ioa_filtered": 0.774895,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.99558,
+      "s_fpn_filtered": 0.99558,
+      "s_sahi_raw": 0.33725,
+      "s_sahi_filtered": 0.33725,
+      "fpn_subbox_flagged": 1,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          551.62,
+          192.94,
+          568.34,
+          222.71
+        ],
+        "height_px": 29.77,
+        "score": 0.99558,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          0.0,
+          228.52,
+          32.57,
+          270.91
+        ],
+        "height_px": 42.39,
+        "score": 0.33725,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 11,
+      "sample_id": "coco-000000007816",
+      "verified": true,
+      "n_gt_person": 10,
+      "n_fn_small_lt64": 4,
+      "s_hybrid_raw": 0.752899,
+      "s_hybrid_ioa_filtered": 0.748604,
+      "delta_hybrid": -0.004295,
+      "s_fpn_raw": 0.99114,
+      "s_fpn_filtered": 0.98255,
+      "s_sahi_raw": 0.39305,
+      "s_sahi_filtered": 0.39305,
+      "fpn_subbox_flagged": 4,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          361.52,
+          108.93,
+          384.65,
+          164.28
+        ],
+        "height_px": 55.35,
+        "score": 0.99114,
+        "max_iou_prim": 0.0892,
+        "max_ioa_prim": 1.0,
+        "is_subbox": true
+      },
+      "top_sahi_candidate": {
+        "box": [
+          417.59,
+          125.78,
+          477.75,
+          173.36
+        ],
+        "height_px": 47.58,
+        "score": 0.39305,
+        "max_iou_prim": 0.0416,
+        "max_ioa_prim": 0.742,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 12,
+      "sample_id": "coco-000000025181",
+      "verified": true,
+      "n_gt_person": 3,
+      "n_fn_small_lt64": 3,
+      "s_hybrid_raw": 0.72104,
+      "s_hybrid_ioa_filtered": 0.72104,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.99814,
+      "s_fpn_filtered": 0.99814,
+      "s_sahi_raw": 0.48356,
+      "s_sahi_filtered": 0.48356,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          51.15,
+          221.36,
+          66.13,
+          257.03
+        ],
+        "height_px": 35.67,
+        "score": 0.99814,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          97.1,
+          223.99,
+          111.52,
+          249.12
+        ],
+        "height_px": 25.13,
+        "score": 0.48356,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 13,
+      "sample_id": "coco-000000002473",
+      "verified": true,
+      "n_gt_person": 4,
+      "n_fn_small_lt64": 2,
+      "s_hybrid_raw": 0.717753,
+      "s_hybrid_ioa_filtered": 0.717753,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.99887,
+      "s_fpn_filtered": 0.99887,
+      "s_sahi_raw": 0.34825,
+      "s_sahi_filtered": 0.34825,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          117.92,
+          340.72,
+          144.1,
+          385.95
+        ],
+        "height_px": 45.23,
+        "score": 0.99887,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          119.49,
+          345.13,
+          143.64,
+          385.56
+        ],
+        "height_px": 40.43,
+        "score": 0.34825,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 14,
+      "sample_id": "coco-000000003934",
+      "verified": true,
+      "n_gt_person": 7,
+      "n_fn_small_lt64": 1,
+      "s_hybrid_raw": 0.705583,
+      "s_hybrid_ioa_filtered": 0.705583,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.95246,
+      "s_fpn_filtered": 0.95246,
+      "s_sahi_raw": 0.29157,
+      "s_sahi_filtered": 0.29157,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          295.88,
+          132.25,
+          326.34,
+          172.32
+        ],
+        "height_px": 40.07,
+        "score": 0.95246,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          294.65,
+          131.61,
+          326.14,
+          178.48
+        ],
+        "height_px": 46.87,
+        "score": 0.29157,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 15,
+      "sample_id": "coco-000000017627",
+      "verified": true,
+      "n_gt_person": 4,
+      "n_fn_small_lt64": 3,
+      "s_hybrid_raw": 0.705344,
+      "s_hybrid_ioa_filtered": 0.705344,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.97782,
+      "s_fpn_filtered": 0.97782,
+      "s_sahi_raw": 0.30066,
+      "s_sahi_filtered": 0.30066,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          257.89,
+          227.7,
+          273.41,
+          248.18
+        ],
+        "height_px": 20.48,
+        "score": 0.97782,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          152.19,
+          223.66,
+          172.27,
+          282.74
+        ],
+        "height_px": 59.08,
+        "score": 0.30066,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 16,
+      "sample_id": "coco-000000005001",
+      "verified": false,
+      "n_gt_person": 13,
+      "n_fn_small_lt64": 0,
+      "s_hybrid_raw": 0.694205,
+      "s_hybrid_ioa_filtered": 0.694205,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.93241,
+      "s_fpn_filtered": 0.93241,
+      "s_sahi_raw": 0.26629,
+      "s_sahi_filtered": 0.26629,
+      "fpn_subbox_flagged": 1,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          331.06,
+          52.74,
+          359.6,
+          100.78
+        ],
+        "height_px": 48.04,
+        "score": 0.93241,
+        "max_iou_prim": 0.0006,
+        "max_ioa_prim": 0.0274,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": {
+        "box": [
+          328.51,
+          51.74,
+          358.57,
+          99.09
+        ],
+        "height_px": 47.35,
+        "score": 0.26629,
+        "max_iou_prim": 0.0003,
+        "max_ioa_prim": 0.0141,
+        "is_subbox": false
+      }
+    },
+    {
+      "rank": 17,
+      "sample_id": "coco-000000013348",
+      "verified": true,
+      "n_gt_person": 6,
+      "n_fn_small_lt64": 6,
+      "s_hybrid_raw": 0.693188,
+      "s_hybrid_ioa_filtered": 0.693188,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.9893,
+      "s_fpn_filtered": 0.9893,
+      "s_sahi_raw": 0.0,
+      "s_sahi_filtered": 0.0,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          122.71,
+          270.5,
+          129.7,
+          289.32
+        ],
+        "height_px": 18.82,
+        "score": 0.9893,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": null
+    },
+    {
+      "rank": 18,
+      "sample_id": "coco-000000000885",
+      "verified": true,
+      "n_gt_person": 8,
+      "n_fn_small_lt64": 5,
+      "s_hybrid_raw": 0.679385,
+      "s_hybrid_ioa_filtered": 0.679385,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.9917,
+      "s_fpn_filtered": 0.9917,
+      "s_sahi_raw": 0.0,
+      "s_sahi_filtered": 0.0,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          419.53,
+          0.11,
+          469.82,
+          13.53
+        ],
+        "height_px": 13.42,
+        "score": 0.9917,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": null
+    },
+    {
+      "rank": 19,
+      "sample_id": "coco-000000008844",
+      "verified": true,
+      "n_gt_person": 3,
+      "n_fn_small_lt64": 2,
+      "s_hybrid_raw": 0.659966,
+      "s_hybrid_ioa_filtered": 0.117349,
+      "delta_hybrid": -0.542617,
+      "s_fpn_raw": 0.9552,
+      "s_fpn_filtered": 0.0,
+      "s_sahi_raw": 0.26007,
+      "s_sahi_filtered": 0.0,
+      "fpn_subbox_flagged": 1,
+      "sahi_subbox_flagged": 1,
+      "top_fpn_candidate": {
+        "box": [
+          339.26,
+          187.6,
+          370.08,
+          247.96
+        ],
+        "height_px": 60.36,
+        "score": 0.9552,
+        "max_iou_prim": 0.0328,
+        "max_ioa_prim": 1.0,
+        "is_subbox": true
+      },
+      "top_sahi_candidate": {
+        "box": [
+          330.48,
+          184.7,
+          371.66,
+          247.02
+        ],
+        "height_px": 62.32,
+        "score": 0.26007,
+        "max_iou_prim": 0.0384,
+        "max_ioa_prim": 0.8555,
+        "is_subbox": true
+      }
+    },
+    {
+      "rank": 20,
+      "sample_id": "coco-000000024027",
+      "verified": true,
+      "n_gt_person": 2,
+      "n_fn_small_lt64": 2,
+      "s_hybrid_raw": 0.634275,
+      "s_hybrid_ioa_filtered": 0.634275,
+      "delta_hybrid": 0.0,
+      "s_fpn_raw": 0.97595,
+      "s_fpn_filtered": 0.97595,
+      "s_sahi_raw": 0.0,
+      "s_sahi_filtered": 0.0,
+      "fpn_subbox_flagged": 0,
+      "sahi_subbox_flagged": 0,
+      "top_fpn_candidate": {
+        "box": [
+          105.6,
+          356.0,
+          115.91,
+          374.88
+        ],
+        "height_px": 18.88,
+        "score": 0.97595,
+        "max_iou_prim": 0.0,
+        "max_ioa_prim": 0.0,
+        "is_subbox": false
+      },
+      "top_sahi_candidate": null
+    }
+  ]
+}
